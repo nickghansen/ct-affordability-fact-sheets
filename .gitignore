@@ -4,7 +4,6 @@
 # Generated or locally installed
 .tools/
 .venv/
-build/
 __pycache__/
 .pytest_cache/
 .DS_Store
@@ -14,3 +13,10 @@ data/manual/united_way_alice/*.xlsx
 
 # The original Branford flyer is The Housing Collective's work, so it is kept locally only.
 reference/*.pdf
+
+# From build/, share only the finished files. Rebuilding them gives identical copies.
+build/*
+!build/pdf/
+!build/Affordability-Data-With-Sources-*.xlsx
+!build/ct_town_affordability_*.csv
+!build/SHA256SUMS

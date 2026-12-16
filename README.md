@@ -5,6 +5,29 @@ public data. The same inputs always produce identical files. Data is built and c
 for the 15 towns of the South Central Regional Council of Governments (`flyer_towns` in
 `config/build.yaml`).
 
+## Finished files
+
+**Flyers (PDF):** [Bethany](build/pdf/Bethany-Affordability-Fact-Sheet-2026.pdf) ·
+[Branford](build/pdf/Branford-Affordability-Fact-Sheet-2026.pdf) ·
+[East Haven](build/pdf/East-Haven-Affordability-Fact-Sheet-2026.pdf) ·
+[Guilford](build/pdf/Guilford-Affordability-Fact-Sheet-2026.pdf) ·
+[Hamden](build/pdf/Hamden-Affordability-Fact-Sheet-2026.pdf) ·
+[Madison](build/pdf/Madison-Affordability-Fact-Sheet-2026.pdf) ·
+[Meriden](build/pdf/Meriden-Affordability-Fact-Sheet-2026.pdf) ·
+[Milford](build/pdf/Milford-Affordability-Fact-Sheet-2026.pdf) ·
+[New Haven](build/pdf/New-Haven-Affordability-Fact-Sheet-2026.pdf) ·
+[North Branford](build/pdf/North-Branford-Affordability-Fact-Sheet-2026.pdf) ·
+[North Haven](build/pdf/North-Haven-Affordability-Fact-Sheet-2026.pdf) ·
+[Orange](build/pdf/Orange-Affordability-Fact-Sheet-2026.pdf) ·
+[Wallingford](build/pdf/Wallingford-Affordability-Fact-Sheet-2026.pdf) ·
+[West Haven](build/pdf/West-Haven-Affordability-Fact-Sheet-2026.pdf) ·
+[Woodbridge](build/pdf/Woodbridge-Affordability-Fact-Sheet-2026.pdf)
+
+- [Linked workbook (Excel)](build/Affordability-Data-With-Sources-2026.xlsx): every number
+  beside a link to its official page. Use the download button, since GitHub cannot show it.
+- [Methodology (PDF)](build/pdf/Methodology.pdf): every formula, source and rule
+- [All flyer figures (CSV)](build/ct_town_affordability_2026.csv): one row per town
+
 ## Check one number, no software needed
 
 The quickest way is `build/Affordability-Data-With-Sources-2026.xlsx`. Every number has a
@@ -28,7 +51,8 @@ in `data/reference/towns.csv`.
 ## Rebuild everything from scratch
 
 Needs a Mac or Linux (x86-64) computer with `make`, `curl` and an internet connection for
-setup. No API keys are needed, because the downloaded data is included.
+setup. No API keys are needed, because the downloaded data is included, with one exception: first
+download the ALICE spreadsheet as described in `data/manual/README.md`.
 
 ```
 make setup         # installs pinned, checksummed tools inside this folder only
@@ -37,8 +61,8 @@ make all           # rebuild all tables, validate them, make the PDFs
 make test
 ```
 
-Then compare `build/SHA256SUMS` with the copy published alongside the flyers. On the same
-kind of computer they should match exactly. They have not been compared between Mac and
+Then run `git status`. The finished files in `build/` are part of this repository, so on the
+same kind of computer (they were made on a Mac) it should list no changes. They have not been compared between Mac and
 Linux.
 
 ## Commands
