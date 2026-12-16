@@ -17,6 +17,10 @@ The pipeline also checks every metropolitan row against the OMB delineation file
 
 Downloaded by hand on 2026-12-15, because the site answers scripts with status 403.
 
+**Not included in this repository**, because it is not ours to republish. To rebuild,
+download it as described below and save it in `data/manual/united_way_alice/` under the
+name above.
+
 To check it: open https://www.unitedforalice.org/county-reports/connecticut, click
 "DATA SHEET", and compare the file's SHA-256 with `SHA256SUMS`. Town figures are on the
 "Subcounty" sheet, in rows whose Type is "Sub_County".

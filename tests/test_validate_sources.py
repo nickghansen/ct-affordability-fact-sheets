@@ -7,7 +7,7 @@ import pytest
 from ctami.config import load_config
 from ctami.render import factsheet, outputs, workbook
 from ctami.transform.tidy import LONG_CSV
-from ctami.transform.towns import TOWNS_CSV, read_towns
+from ctami.transform.towns import TOWNS_CSV, read_manual, read_towns
 from ctami.validate.sources import constant_failures, table_failures
 
 CONFIG = load_config()
@@ -89,3 +89,10 @@ def test_flyer_towns_share_figures_only_because_they_share_areas():
     # Ansonia has the same 1-person 80% limit ($69,750) but is in another area.
     with pytest.raises(ValueError, match="not all in one area"):
         workbook.require_same_areas([*towns, by_name["Ansonia"]])
+
+
+def test_missing_manual_file_says_where_to_get_it(tmp_path):
+    """The ALICE spreadsheet is not in the repository, so a fresh copy starts without it."""
+    (tmp_path / "SHA256SUMS").write_text("0  some.xlsx\n", encoding="utf-8")
+    with pytest.raises(FileNotFoundError, match="README.md says where to get it"):
+        read_manual("some.xlsx", tmp_path)

@@ -8,3 +8,9 @@ build/
 __pycache__/
 .pytest_cache/
 .DS_Store
+
+# The ALICE spreadsheet is not ours to republish. See data/manual/README.md to get it.
+data/manual/united_way_alice/*.xlsx
+
+# The original Branford flyer is The Housing Collective's work, so it is kept locally only.
+reference/*.pdf

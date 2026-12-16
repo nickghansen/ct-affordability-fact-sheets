@@ -81,6 +81,8 @@ def read_manual(name: str, folder: Path = MANUAL) -> bytes:
     """Read a hand-supplied file, checking it against data/manual/SHA256SUMS."""
     lines = (folder / "SHA256SUMS").read_text(encoding="utf-8").splitlines()
     expected = {path: digest for digest, path in (line.split("  ", 1) for line in lines)}[name]
+    if not (folder / name).exists():
+        raise FileNotFoundError(f"{name} is missing: data/manual/README.md says where to get it")
     content = (folder / name).read_bytes()
     if sha256(content) != expected:
         raise RuntimeError(f"{name} does not match data/manual/SHA256SUMS")
