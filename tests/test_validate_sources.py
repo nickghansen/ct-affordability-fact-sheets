@@ -77,3 +77,15 @@ def test_rent_names_its_year():
     towns = read_towns()
     data = factsheet.build_data(CONFIG, towns[0], towns, values, flags)
     assert "HUD’s 2026 Fair Market Rent" in str(data["page1"]["facts"])
+
+
+def test_flyer_towns_share_figures_only_because_they_share_areas():
+    """Includes Milford, which HUD moved into the New Haven area in FY 2026."""
+    by_name = {t["town"]: t for t in read_towns()}
+    towns = [by_name[name] for name in CONFIG.build.flyer_towns]
+    assert by_name["Milford"]["hud_area_name"] == "New Haven, CT MSA"
+    assert by_name["Milford"]["hud_rent_area_name"] == "New Haven, CT MSA"
+    workbook.require_same_areas(towns)
+    # Ansonia has the same 1-person 80% limit ($69,750) but is in another area.
+    with pytest.raises(ValueError, match="not all in one area"):
+        workbook.require_same_areas([*towns, by_name["Ansonia"]])

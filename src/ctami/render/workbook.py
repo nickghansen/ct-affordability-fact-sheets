@@ -130,8 +130,9 @@ def build_workbook(config: Config) -> tuple[Workbook, dict]:
         "Town", "Sale years compared (October to September)", "Median sale price, earlier year",
         "Median sale price, later year",
         "Change in price", "Renters cost burdened", "Homeowners cost burdened",
-        "Below ALICE Threshold",
-    ], [18, 22, 16, 16, 13, 15, 15, 15], answers)
+        "Below ALICE Threshold", "HUD area for income limits, FY 2026 (opens HUD's page)",
+        "HUD area for rents, FY 2026 (opens HUD's page)",
+    ], [18, 22, 16, 16, 13, 15, 15, 15, 28, 28], answers)
     numbers = Sheet(book, "Town numbers", [
         "Town", "Figure", "Value", "Open the source", "Second link", "What to look for",
         "How it is worked out", "Source", "Margin of error (points)", "Caution",
@@ -268,6 +269,8 @@ def build_workbook(config: Config) -> tuple[Workbook, dict]:
         row = glance.next_row
         glance.put(row, 1, name)
         glance.put(row, 2, f"{years[0]} and {years[1]}")
+        glance.link(row, 9, towns[name]["hud_area_name"], check_url("hud_income_limits", name))
+        glance.link(row, 10, towns[name]["hud_rent_area_name"], check_url("hud_fmr", name))
         metrics = ("sale_price_base", "sale_price_latest", "sale_price_change",
                    "renters_cost_burdened", "owners_cost_burdened", "alice_below_threshold")
         for column, (metric, ref) in enumerate(zip(metrics, refs), start=3):
@@ -295,8 +298,19 @@ def read_margins() -> dict[tuple[str, str], Decimal]:
                 for r in csv.DictReader(file) if r["moe"]}
 
 
+def require_same_areas(towns: list[dict]) -> None:
+    """Towns may share figures only if HUD and BLS put them in the same areas.
+
+    Equal numbers are not enough: two different areas can have the same limit by chance.
+    """
+    for column in ("hud_area_code", "hud_rent_area_code", "oews_area_code"):
+        if len(found := {town[column] for town in towns}) > 1:
+            raise ValueError(f"flyer towns are not all in one area: {column} has {sorted(found)}")
+
+
 def add_shared(config, book, answers, names, values, towns, check_url) -> None:
     """Figures that are the same in every flyer town. Stops if any town differs."""
+    require_same_areas([towns[name] for name in names])
     v = values[names[0]]
     shared_ids = [i for i in v if i.startswith(("ami_", "il", "ladder", "fmr", "housing", "wage"))]
     for name in names:
@@ -445,6 +459,10 @@ def write_start(ws, config: Config, names: list[str], odd: str) -> None:
          "2018 through September 2019.", ""),
         (f"Do not rank every town by price change. {odd} use different years, because the state's "
          "data is incomplete for the usual ones.", ""),
+        ("All of these towns are in HUD's New Haven, CT area for fiscal year 2026. HUD redrew its "
+         "Connecticut areas that year: Milford was in a separate Milford-Ansonia-Seymour area in "
+         "2025, so older HUD tables will not match. Each town's HUD page is linked on \"At a "
+         "glance\".", ""),
         ("Call these sale prices, not home values. They cover only homes that sold.", ""),
         ("Permission: United For ALICE's website terms ask for written consent before its "
          "content is republished. The terms are linked below.", ""),
