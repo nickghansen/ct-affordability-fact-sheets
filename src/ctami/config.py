@@ -85,8 +85,7 @@ class Ladder(Strict):
 
 
 class Sales(Strict):
-    base_year: int
-    latest_year: int
+    year_pairs: list[tuple[int, int]] = Field(min_length=1)
     min_sales: int = Field(gt=0)
     residential_types: list[str]
     keep_non_use_codes: list[str]

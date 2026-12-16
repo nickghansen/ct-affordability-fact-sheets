@@ -2,13 +2,8 @@
 
 from decimal import Decimal
 
+from ctami.config import Ladder
 from ctami.numbers import round_to
-
-MONTH_NAMES = {
-    "Jan": "January", "Feb": "February", "Mar": "March", "Apr": "April", "May": "May",
-    "Jun": "June", "Jul": "July", "Aug": "August", "Sep": "September", "Oct": "October",
-    "Nov": "November", "Dec": "December",
-}
 
 
 def possessive(name: str) -> str:
@@ -41,20 +36,26 @@ def price_fact(base_year: int, latest_year: int, change: Decimal) -> str:
     return f"{subject} {verb} approximately {size}% between {base_year} and {latest_year}."
 
 
-def partial_year_note(town: str, year: int, months: str) -> str:
-    """Jan-Sep -> "January through September"; "Oct only"; or "7 months"."""
-    if "-" in months:
-        first, last = months.split("-")
-        covered = f"from {MONTH_NAMES[first]} through {MONTH_NAMES[last]} only"
-    elif months.endswith(" only"):
-        covered = f"from {MONTH_NAMES[months.split()[0]]} only"
-    else:
-        covered = f"from only {months}"
-    return f"The state’s {year} data for {town} has usable sales {covered}."
+def sale_years_note(town: str, base_year: int, latest_year: int, usual: tuple[int, int]) -> str:
+    """Says what the years mean and, if they are not the usual pair, why not."""
+    text = (
+        f"Years run October through September: {base_year} is October {base_year - 1} through "
+        f"September {base_year}, and {latest_year} is October {latest_year - 1} through "
+        f"September {latest_year}."
+    )
+    if (base_year, latest_year) != tuple(usual):
+        text += (
+            f" Most towns compare {usual[0]} and {usual[1]}, but the state’s data for {town} is "
+            "incomplete for that comparison."
+        )
+    return text
 
 
-def pooled_note(year: int) -> str:
-    return f"Fewer than 20 usable sales in {year}, so this combines {year - 1} through {year + 1}."
+def ladder_method(ladder: Ladder) -> str:
+    """How the 1-person median is worked out, for the method set in build.yaml."""
+    if ladder.method == "published_50_limit_doubled":
+        return "twice HUD’s published 1-person very low income (50%) limit"
+    return f"{whole_percent(ladder.one_person_factor * 100)} of HUD’s published 4-person median"
 
 
 def area_name(hud_name: str) -> str:

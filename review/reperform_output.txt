@@ -1,0 +1,45 @@
+random.Random(20261215).sample(13 other SCRCOG towns, 3) -> ['Milford', 'East Haven', 'North Branford']
+crosswalk towns: 169
+
+FIVE TOWNS
+  Branford: ami_4person=123,200.00; ami_1person=87,200.00; il80_p1=69,750.00; fmr_2br=1,969.00; housing_wage_2br=37.87; sale_price_base=255,000.00; sale_count_base=384.00; sale_price_latest=387,000.00; sale_count_latest=223.00; sale_price_change=51.76; renters_cost_burdened=50.74; owners_cost_burdened=24.57; alice_below_threshold=33.88
+     months with sales: 2018 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]  2024 [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  Hamden: ami_4person=123,200.00; ami_1person=87,200.00; il80_p1=69,750.00; fmr_2br=1,969.00; housing_wage_2br=37.87; sale_price_base=200,000.00; sale_count_base=767.00; sale_price_latest=335,500.00; sale_count_latest=636.00; sale_price_change=67.75; renters_cost_burdened=50.94; owners_cost_burdened=27.88; alice_below_threshold=37.25
+     months with sales: 2018 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]  2024 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  Milford: ami_4person=123,200.00; ami_1person=87,200.00; il80_p1=69,750.00; fmr_2br=1,969.00; housing_wage_2br=37.87; sale_price_base=290,000.00; sale_count_base=788.00; sale_price_latest=450,000.00; sale_count_latest=568.00; sale_price_change=55.17; renters_cost_burdened=51.27; owners_cost_burdened=25.83; alice_below_threshold=29.68
+     months with sales: 2018 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]  2024 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  East Haven: ami_4person=123,200.00; ami_1person=87,200.00; il80_p1=69,750.00; fmr_2br=1,969.00; housing_wage_2br=37.87; sale_price_base=210,000.00; sale_count_base=390.00; sale_price_latest=325,000.00; sale_count_latest=394.00; sale_price_change=54.76; renters_cost_burdened=58.89; owners_cost_burdened=24.37; alice_below_threshold=38.03
+     months with sales: 2018 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]  2024 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  North Branford: ami_4person=123,200.00; ami_1person=87,200.00; il80_p1=69,750.00; fmr_2br=1,969.00; housing_wage_2br=37.87; sale_price_base=282,000.00; sale_count_base=126.00; sale_price_latest=406,500.00; sale_count_latest=124.00; sale_price_change=44.15; renters_cost_burdened=30.72; owners_cost_burdened=31.32; alice_below_threshold=30.69
+     months with sales: 2018 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]  2024 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  380 values compared in 5 towns, 0 mismatches
+
+ALL 169 TOWNS (same script)
+  12844 values compared in 169 towns, 0 mismatches
+
+CROSSWALK
+  towns.csv differs from raw for: []
+  codes unchanged old->new: 0
+  HUD reply names a different town: []
+  B25070 row names a different town: []
+  B25091 row names a different town: []
+
+MEMBER LISTS ON BUILT FLYERS (build/json) vs HUD raw area_name
+  Bethany: ok (14 others)
+  Branford: ok (14 others)
+  East Haven: ok (14 others)
+  Guilford: ok (14 others)
+  Hamden: ok (14 others)
+  Madison: ok (14 others)
+  Meriden: ok (14 others)
+  Milford: ok (14 others)
+  New Haven: ok (14 others)
+  North Branford: ok (14 others)
+  North Haven: ok (14 others)
+  Orange: ok (14 others)
+  Wallingford: ok (14 others)
+  West Haven: ok (14 others)
+  Woodbridge: ok (14 others)
+
+RAW CHECKSUMS
+  191 files, 0 do not match their manifest

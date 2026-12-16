@@ -4,7 +4,6 @@ import csv
 import io
 import json
 from collections import Counter, defaultdict
-from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 
@@ -12,16 +11,6 @@ from ctami.config import Build, Sales, Source
 from ctami.numbers import round_to, store_percent, to_decimal
 from ctami.snapshots import manifest_names, read_pinned
 from ctami.transform.tidy import Row
-
-MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
-
-
-@dataclass(frozen=True)
-class Summary:
-    median: Decimal | None
-    count: int
-    flags: tuple[str, ...]
-
 
 def repair_date(text: str, list_year: int) -> date | None:
     """Recording date, fixing years typed with two digits (0024 means 2024).
@@ -78,38 +67,34 @@ def median(values: list[Decimal]) -> Decimal:
     return (ordered[middle - 1] + ordered[middle]) / 2
 
 
-def describe_months(months: list[int]) -> str:
-    """Jan-Sep if the months are consecutive, else a count such as "7 months"."""
-    if len(months) > 1 and months[-1] - months[0] == len(months) - 1:
-        return f"{MONTHS[months[0] - 1]}-{MONTHS[months[-1] - 1]}"
-    return f"{len(months)} months" if len(months) > 1 else f"{MONTHS[months[0] - 1]} only"
+def sale_year(recorded: date) -> int:
+    """The year ending September 30 that a date falls in: October 2018 is in 2019."""
+    return recorded.year + (recorded.month >= 10)
 
 
-def sales_for_year(
-    sales: list[tuple], year: int, rules: Sales
-) -> list[tuple]:
-    """Each sale is a tuple starting with its date. The year's sales or, if there are too few, those of the 3 years centered on it."""
-    chosen = [sale for sale in sales if sale[0].year == year]
-    if len(chosen) < rules.min_sales:
-        chosen = [sale for sale in sales if abs(sale[0].year - year) <= 1]
-    return chosen
+def sales_for_year(sales: list[tuple], year: int) -> list[tuple]:
+    """Sales in the 12 months ending September 30. Each sale is a tuple starting with its date."""
+    return [sale for sale in sales if sale_year(sale[0]) == year]
 
 
-def sale_summary(sales: list[tuple[date, Decimal]], year: int, rules: Sales) -> Summary:
-    """Median price for a year, pooling 3 years if there are too few sales.
+def is_complete(sales: list[tuple], year: int, rules: Sales) -> bool:
+    """Whether a year has usable sales in all 12 months, and at least min_sales in total."""
+    chosen = sales_for_year(sales, year)
+    return len(chosen) >= rules.min_sales and len({sale[0].month for sale in chosen}) == 12
 
-    Flags: pooled_3yr, and partial_year where sales appear in 9 or fewer calendar
-    months of a year that was not pooled.
-    """
-    chosen = sales_for_year(sales, year, rules)
-    flags = []
-    if any(d.year != year for d, _ in chosen):
-        flags.append("pooled_3yr")
-    elif len(months := sorted({d.month for d, _ in chosen})) <= 9:
-        flags.append(f"partial_year {describe_months(months)}")
-    if len(chosen) < rules.min_sales:
-        return Summary(None, len(chosen), ("suppressed: too few sales",))
-    return Summary(round_to(median([p for _, p in chosen]), 1), len(chosen), tuple(flags))
+
+def years_to_compare(sales: list[tuple], rules: Sales) -> tuple[int, int] | None:
+    """The first pair of years in the config that are both complete, or None."""
+    for pair in rules.year_pairs:
+        if all(is_complete(sales, year, rules) for year in pair):
+            return pair
+    return None
+
+
+def sale_summary(sales: list[tuple], year: int) -> tuple[Decimal, int]:
+    """Median price to the nearest dollar, and number of sales, for a year."""
+    prices = [sale[1] for sale in sales_for_year(sales, year)]
+    return round_to(median(prices), 1), len(prices)
 
 
 def percent_change(base: Decimal, latest: Decimal) -> Decimal:
@@ -131,7 +116,7 @@ def read_sales(build: Build, source_id: str) -> list[dict]:
 
 
 def sale_rows(build: Build, source: Source, towns: list[dict]) -> list[Row]:
-    """Base and latest medians, sale counts, and percent change for every town."""
+    """Years compared, medians, sale counts, and percent change for every town."""
     rules = build.sales
     sales = usable_sales(read_sales(build, source.id), rules)
     names = {town["town"] for town in towns}
@@ -140,20 +125,26 @@ def sale_rows(build: Build, source: Source, towns: list[dict]) -> list[Row]:
         raise ValueError(f"sales for unrecognized towns: {dict(unknown)}")
     rows = []
     for name in sorted(names):
-        found = {}
-        for label, year in (("base", rules.base_year), ("latest", rules.latest_year)):
-            summary = found[label] = sale_summary(sales[name], year, rules)
-            vintage, flags = f"{source.vintage}, {year}", "; ".join(summary.flags)
-            rows.append(Row(name, f"sale_price_{label}", summary.median, source.id, vintage,
-                            flags=flags))
-            rows.append(Row(name, f"sale_count_{label}", Decimal(summary.count), source.id, vintage))
-        base, latest = found["base"], found["latest"]
-        usable = base.median is not None and latest.median is not None
-        flags = sorted(set(base.flags + latest.flags)) if usable else ["suppressed: too few sales"]
-        rows.append(Row(
-            name, "sale_price_change",
-            percent_change(base.median, latest.median) if usable else None,
-            source.id, f"{source.vintage}, {rules.base_year}-{rules.latest_year}",
-            flags="; ".join(flags),
-        ))
+        pair = years_to_compare(sales[name], rules)
+        if pair is None:
+            rows += [
+                Row(name, metric_id, None, source.id, source.vintage,
+                    flags="suppressed: no complete pair of years")
+                for metric_id in (
+                    "sale_year_base", "sale_year_latest", "sale_price_base", "sale_price_latest",
+                    "sale_count_base", "sale_count_latest", "sale_price_change",
+                )
+            ]
+            continue
+        medians = []
+        for label, year in zip(("base", "latest"), pair):
+            price, count = sale_summary(sales[name], year)
+            medians.append(price)
+            vintage = f"{source.vintage}, Oct {year - 1}-Sep {year}"
+            for metric, value in (("year", year), ("price", price), ("count", count)):
+                rows.append(
+                    Row(name, f"sale_{metric}_{label}", Decimal(value), source.id, vintage)
+                )
+        rows.append(Row(name, "sale_price_change", percent_change(*medians), source.id,
+                        f"{source.vintage}, {pair[0]}-{pair[1]}"))
     return rows

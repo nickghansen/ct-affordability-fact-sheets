@@ -59,7 +59,9 @@ def test_two_digit_years_are_repaired_only_within_the_list_year():
 
 
 def sales(year, count, price, months=12):
-    return [(date(year, i % months + 1, 1), Decimal(price)) for i in range(count)]
+    """Sales spread over the first months of the year that starts in October."""
+    dates = [date(year - (m < 3), (m + 9) % 12 + 1, 1) for m in range(months)]
+    return [(dates[i % months], Decimal(price)) for i in range(count)]
 
 
 def test_median():
@@ -67,17 +69,31 @@ def test_median():
     assert opm.median([Decimal(1), Decimal(2)]) == Decimal("1.5")
 
 
-def test_sale_summary_rules():
-    enough = opm.sale_summary(sales(2024, 20, 100) + sales(2023, 50, 900), 2024, RULES)
-    assert (enough.median, enough.count, enough.flags) == (100, 20, ())
-    pooled = opm.sale_summary(sales(2024, 19, 100) + sales(2025, 30, 300), 2024, RULES)
-    assert (pooled.median, pooled.count, pooled.flags) == (300, 49, ("pooled_3yr",))
-    few = opm.sale_summary(sales(2024, 5, 100) + sales(2022, 50, 100), 2024, RULES)
-    assert (few.median, few.count) == (None, 5)
-    partial = opm.sale_summary(sales(2024, 40, 100, months=9), 2024, RULES)
-    assert partial.flags == ("partial_year Jan-Sep",)
-    assert opm.describe_months([1, 3, 4]) == "3 months"
-    assert opm.describe_months([10]) == "Oct only"
+def test_sale_years_run_october_through_september():
+    assert opm.sale_year(date(2018, 10, 1)) == 2019
+    assert opm.sale_year(date(2019, 9, 30)) == 2019
+    assert opm.sale_year(date(2019, 10, 1)) == 2020
+
+
+def test_years_must_be_complete():
+    good = sales(2019, 40, 100) + sales(2024, 40, 200)
+    later = sales(2020, 40, 100) + sales(2025, 40, 200)
+    assert opm.years_to_compare(good + later, RULES) == (2019, 2024)
+    assert opm.years_to_compare(sales(2019, 40, 100, months=11) + good[40:] + later, RULES) == (2020, 2025)
+    assert opm.years_to_compare(sales(2019, 19, 100) + sales(2024, 40, 200), RULES) is None
+    assert opm.sale_summary(good, 2024) == (200, 40)
+
+
+def test_year_pairs_are_all_the_same_length_apart():
+    assert {last - first for first, last in RULES.year_pairs} == {5}
+
+
+def test_every_flyer_compares_the_same_twelve_months():
+    found = opm.usable_sales(opm.read_sales(CONFIG.build, "ct_opm_sales"), RULES)
+    for town in CONFIG.build.flyer_towns:
+        pair = opm.years_to_compare(found[town], RULES)
+        first, last = ({d.month for d, _ in opm.sales_for_year(found[town], y)} for y in pair)
+        assert first == last == set(range(1, 13)), town
 
 
 def test_percent_change():

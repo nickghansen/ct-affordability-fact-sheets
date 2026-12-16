@@ -110,7 +110,7 @@
 // ================= Page 2 =================
 #let two = data.page2
 #let pt(s) = float(s) * 1pt
-#header[Salaries Relative to AMI for Single Adults, #data.town, CT]
+#header[Salaries Relative to AMI for Single Adults \ #data.town, CT]
 #v(4pt)
 
 #let band-w = 86pt

@@ -127,7 +127,9 @@ sources:
     access: manual
     vintage: "2024"
     geography: town
-    license_note: Not yet checked; confirm reuse terms with United Way before distributing.
+    license_note: >-
+      Website terms (read 2026-12-15) require prior written consent to republish content.
+      Consent has not been obtained. https://www.unitedforalice.org/terms-of-use
     citation_text: United For ALICE, 2026 Connecticut Data Sheet (2024 data; American Community Survey 5-year estimates).
     notes: >-
       Downloaded by hand, because the site refuses scripts. Sheet "Subcounty", rows with

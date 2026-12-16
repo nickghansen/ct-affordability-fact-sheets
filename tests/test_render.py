@@ -72,13 +72,19 @@ def test_printed_price_change_matches_the_printed_prices():
             stored = VALUES[town]["sale_price_change"]
             assert wording.whole_percent(stored) == wording.whole_percent(exact), town
             checked += 1
-    assert checked > 150
+    assert checked > 120
 
 
-def test_partial_year_wording():
-    assert "from January through September only" in wording.partial_year_note("X", 2024, "Jan-Sep")
-    assert "from October only" in wording.partial_year_note("X", 2024, "Oct only")
-    assert "from only 7 months" in wording.partial_year_note("X", 2024, "7 months")
+def test_sale_years_wording():
+    usual = wording.sale_years_note("X", 2019, 2024, (2019, 2024))
+    assert "2019 is October 2018 through September 2019" in usual and "incomplete" not in usual
+    other = wording.sale_years_note("X", 2020, 2025, (2019, 2024))
+    assert "Most towns compare 2019 and 2024" in other and "incomplete" in other
+
+
+def test_only_bethany_and_madison_use_the_later_years():
+    later = [t for t in CONFIG.build.flyer_towns if VALUES[t]["sale_year_base"] == 2020]
+    assert later == ["Bethany", "Madison"]
 
 
 def test_area_names():
@@ -118,7 +124,7 @@ def test_areas_with_mixed_limits_say_so():
 
 def test_suppressed_price_is_not_printed():
     text = text_of(data_for("Union")["page1"])
-    assert "Too few homes sell in Union" in text
+    assert "Too few sales are on record in Union" in text
     assert "increased" not in text and "None" not in text
 
 
@@ -184,10 +190,10 @@ def test_workbook_matches_the_flyer_data():
     assert [c.value for c in sheet["A"][1:]] == sorted(CONFIG.build.flyer_towns)
     for row in range(2, sheet.max_row + 1):
         v = VALUES[sheet.cell(row, 1).value]
-        assert answers["At a glance", f"B{row}"] == v["sale_price_base"]
-        assert answers["At a glance", f"F{row}"] == v["owners_cost_burdened"] / 100
+        assert answers["At a glance", f"C{row}"] == v["sale_price_base"]
+        assert answers["At a glance", f"G{row}"] == v["owners_cost_burdened"] / 100
 
 
-def test_sales_links_cover_pooled_years():
-    link = workbook.sales_links("Bethany", 2024, True, CONFIG.build.sales)[0]
-    assert "2023-01-01" in link and "2025-12-31" in link
+def test_sales_links_cover_october_through_september():
+    link = workbook.sales_links("Branford", 2024, CONFIG.build.sales)[0]
+    assert "2023-10-01" in link and "2024-09-30" in link

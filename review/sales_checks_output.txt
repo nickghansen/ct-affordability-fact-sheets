@@ -1,0 +1,55 @@
+town | sales per month 2018 | 2024 | clean n, median each year | median 2018 & 2024 restricted to months present in BOTH | % change published-basis vs same-months
+Bethany [2, 3, 0, 3, 7, 5, 11, 4, 6, 0, 0, 0] [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 6, 9] 319000.0 490000.0 53.6% same months 0 None None None
+Branford [19, 17, 20, 23, 33, 58, 54, 48, 33, 37, 23, 19] [15, 17, 21, 25, 26, 28, 37, 33, 21, 0, 0, 0] 255000.0 387000.0 51.8% same months 9 264000.0 387000.0 46.6%
+East Haven [22, 15, 22, 33, 33, 33, 41, 46, 33, 39, 34, 39] [33, 25, 25, 33, 28, 36, 40, 37, 26, 33, 42, 36] 210000.0 325000.0 54.8% same months 12 210000.0 325000.0 54.8%
+Guilford [0, 0, 0, 0, 0, 0, 0, 0, 0, 26, 24, 27] [17, 11, 19, 21, 22, 20, 43, 28, 33, 36, 29, 16] 400000.0 580000.0 45.0% same months 3 400000.0 580000.0 45.0%
+Hamden [49, 40, 50, 63, 82, 101, 96, 68, 49, 50, 71, 48] [48, 52, 39, 48, 59, 60, 70, 58, 42, 48, 54, 58] 200000.0 335500.0 67.8% same months 12 200000.0 335500.0 67.8%
+Madison [18, 15, 20, 22, 23, 39, 34, 23, 16, 0, 0, 0] [0, 0, 0, 0, 0, 0, 0, 0, 0, 19, 16, 18] 449500.0 627000.0 39.5% same months 0 None None None
+Meriden [40, 39, 33, 49, 61, 55, 72, 59, 33, 62, 44, 49] [37, 55, 40, 40, 35, 40, 55, 59, 64, 60, 62, 55] 162250.0 295000.0 81.8% same months 12 162250.0 295000.0 81.8%
+Milford [53, 44, 51, 59, 64, 85, 96, 88, 62, 67, 57, 62] [42, 25, 33, 37, 47, 51, 68, 63, 38, 50, 52, 62] 290000.0 450000.0 55.2% same months 12 290000.0 450000.0 55.2%
+New Haven [45, 39, 50, 49, 53, 116, 85, 71, 34, 53, 44, 34] [58, 59, 59, 63, 79, 84, 108, 77, 53, 84, 80, 85] 197500.0 332500.0 68.4% same months 12 197500.0 332500.0 68.4%
+North Branford [6, 4, 6, 11, 7, 12, 11, 17, 11, 22, 8, 11] [7, 12, 13, 12, 17, 15, 19, 13, 9, 7, 0, 0] 282000.0 406500.0 44.1% same months 10 283000.0 406500.0 43.6%
+North Haven [10, 10, 9, 13, 20, 24, 25, 29, 15, 24, 17, 12] [13, 19, 11, 16, 24, 15, 28, 28, 16, 21, 14, 18] 284250.0 430000.0 51.3% same months 12 284250.0 430000.0 51.3%
+Orange [0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 10, 5] [2, 3, 2, 4, 5, 5, 10, 10, 4, 8, 8, 14] 358750.0 555000.0 54.7% same months 3 358750.0 555000.0 54.7%
+Wallingford [23, 19, 27, 37, 51, 61, 54, 44, 42, 50, 36, 45] [24, 21, 37, 22, 37, 24, 45, 38, 45, 0, 0, 0] 249900.0 362000.0 44.9% same months 9 245000.0 362000.0 47.8%
+West Haven [32, 27, 25, 45, 44, 47, 70, 45, 43, 43, 30, 40] [22, 16, 36, 27, 47, 35, 39, 42, 40, 0, 0, 0] 190000.0 340000.0 78.9% same months 9 191375.0 340000.0 77.7%
+Woodbridge [4, 6, 7, 7, 10, 27, 24, 14, 5, 8, 9, 9] [3, 3, 5, 10, 10, 13, 15, 13, 6, 9, 11, 7] 396250.0 639995.0 61.5% same months 12 396250.0 639995.0 61.5%
+
+share of residential sales carrying a non-use code, by town: 2018, 2024; and median incl. code 25/07
+Bethany (53, '23%', [('14', 3), ('25', 3), ('26', 2), ('07', 2)], 'all-sales median', 315000.0) (17, '0%', [], 'all-sales median', 490000.0)
+Branford (608, '37%', [('25', 60), ('07', 51), ('14', 46), ('08', 19)], 'all-sales median', 233750.0) (312, '29%', [('25', 40), ('07', 23), ('10', 8), ('01', 8)], 'all-sales median', 355000.0)
+East Haven (560, '30%', [('14', 92), ('25', 47), ('07', 12), ('08', 7)], 'all-sales median', 186200.0) (435, '9%', [('14', 20), ('07', 13), ('25', 3), ('08', 3)], 'all-sales median', 320000.0)
+Guilford (94, '18%', [('14', 8), ('08', 4), ('07', 2), ('01', 1)], 'all-sales median', 390500.0) (375, '21%', [('25', 47), ('07', 13), ('14', 8), ('08', 7)], 'all-sales median', 545000.0)
+Hamden (981, '22%', [('14', 105), ('25', 55), ('08', 28), ('07', 17)], 'all-sales median', 185000.0) (842, '24%', [('25', 71), ('07', 66), ('14', 47), ('08', 11)], 'all-sales median', 325000.0)
+Madison (328, '36%', [('25', 57), ('07', 18), ('14', 16), ('08', 11)], 'all-sales median', 400000.0) (75, '29%', [('25', 13), ('07', 3), ('08', 3), ('01', 1)], 'all-sales median', 611100.0)
+Meriden (844, '29%', [('14', 108), ('07', 57), ('25', 47), ('01', 28)], 'all-sales median', 150000.0) (778, '23%', [('25', 80), ('07', 43), ('14', 25), ('01', 13)], 'all-sales median', 277625.0)
+Milford (1051, '25%', [('25', 109), ('18', 38), ('07', 36), ('08', 20)], 'all-sales median', 272500.0) (715, '21%', [('25', 76), ('07', 31), ('08', 17), ('01', 11)], 'all-sales median', 445000.0)
+New Haven (878, '23%', [('25', 76), ('14', 74), ('07', 23), ('01', 11)], 'all-sales median', 180000.0) (976, '9%', [('25', 23), ('14', 17), ('26', 17), ('07', 11)], 'all-sales median', 320000.0)
+North Branford (136, '7%', [('07', 7), ('14', 2), ('25', 1)], 'all-sales median', 288750.0) (135, '8%', [('07', 7), ('14', 3), ('25', 1)], 'all-sales median', 408000.0)
+North Haven (318, '35%', [('14', 44), ('10', 25), ('26', 15), ('07', 10)], 'all-sales median', 262750.0) (291, '23%', [('07', 29), ('25', 14), ('14', 10), ('26', 8)], 'all-sales median', 425000.0)
+Orange (40, '30%', [('25', 6), ('02', 3), ('14', 1), ('17', 1)], 'all-sales median', 350000.0) (133, '44%', [('07', 30), ('25', 12), ('01', 9), ('02', 2)], 'all-sales median', 543000.0)
+Wallingford (710, '31%', [('14', 71), ('26', 37), ('01', 27), ('10', 24)], 'all-sales median', 231300.0) (372, '21%', [('10', 20), ('26', 14), ('14', 13), ('25', 11)], 'all-sales median', 347000.0)
+West Haven (753, '35%', [('14', 106), ('07', 52), ('18', 29), ('11', 20)], 'all-sales median', 175000.0) (431, '29%', [('07', 37), ('18', 31), ('14', 15), ('11', 9)], 'all-sales median', 320000.0)
+Woodbridge (145, '10%', [('25', 4), ('01', 3), ('14', 3), ('08', 2)], 'all-sales median', 390000.0) (148, '29%', [('07', 31), ('25', 8), ('06', 2), ('14', 1)], 'all-sales median', 638820.0)
+
+clean sales under $20,000 in 2018/2024:
+  {'serialnumber': '171360', 'listyear': '2017', 'daterecorded': '2018-06-22T00:00:00.000', 'town': 'Milford', 'assessedvalue': '10500', 'saleamount': '19000', 'propertytype': 'Condo', 'residentialtype': 'Condo', 'nonusecode': ''}
+  {'serialnumber': '170801', 'listyear': '2017', 'daterecorded': '2018-02-28T00:00:00.000', 'town': 'Milford', 'assessedvalue': '4550', 'saleamount': '6000', 'propertytype': 'Condo', 'residentialtype': 'Condo', 'nonusecode': ''}
+  {'serialnumber': '170784', 'listyear': '2017', 'daterecorded': '2018-02-20T00:00:00.000', 'town': 'Milford', 'assessedvalue': '7700', 'saleamount': '12000', 'propertytype': 'Condo', 'residentialtype': 'Condo', 'nonusecode': ''}
+  {'serialnumber': '170936', 'listyear': '2017', 'daterecorded': '2018-09-05T00:00:00.000', 'town': 'New Haven', 'assessedvalue': '23940', 'saleamount': '12000', 'propertytype': 'Condo', 'residentialtype': 'Condo', 'nonusecode': ''}
+  {'serialnumber': '170581', 'listyear': '2017', 'daterecorded': '2018-07-18T00:00:00.000', 'town': 'Wallingford', 'assessedvalue': '15800', 'saleamount': '15000', 'propertytype': 'Single Family', 'residentialtype': 'Single Family', 'nonusecode': ''}
+  {'serialnumber': '170365', 'listyear': '2017', 'daterecorded': '2018-03-16T00:00:00.000', 'town': 'Wallingford', 'assessedvalue': '14100', 'saleamount': '14000', 'propertytype': 'Single Family', 'residentialtype': 'Single Family', 'nonusecode': ''}
+  {'serialnumber': '170221', 'listyear': '2017', 'daterecorded': '2018-01-18T00:00:00.000', 'town': 'Wallingford', 'assessedvalue': '13000', 'saleamount': '11600', 'propertytype': 'Single Family', 'residentialtype': 'Single Family', 'nonusecode': ''}
+  {'serialnumber': '180378', 'listyear': '2018', 'daterecorded': '2018-10-17T00:00:00.000', 'town': 'Milford', 'assessedvalue': '4550', 'saleamount': '5500', 'propertytype': 'Condo', 'residentialtype': 'Condo', 'nonusecode': ''}
+  {'serialnumber': '23202', 'listyear': '2023', 'daterecorded': '2024-05-06T00:00:00.000', 'town': 'Guilford', 'assessedvalue': '17990.00', 'saleamount': '18000.00', 'propertytype': 'Residential', 'residentialtype': 'Condo', 'nonusecode': ''}
+  {'serialnumber': '240046', 'listyear': '2024', 'daterecorded': '2024-11-12T00:00:00.000', 'town': 'Madison', 'assessedvalue': '8800', 'saleamount': '15000', 'propertytype': 'Residential', 'residentialtype': 'Condo', 'nonusecode': ''}
+
+same town/date/price/assessment, 2018/2024:
+  ('New Haven', '2018-06-27T00:00:00.000', '55000', '28980') [('170697', 'Condo'), ('170692', 'Condo'), ('170695', 'Condo'), ('170698', 'Condo')]
+  ('East Haven', '2018-05-11T00:00:00.000', '327500', '213010') [('1700336', 'Condo'), ('1700335', 'Condo')]
+  ('West Haven', '2018-01-26T00:00:00.000', '188000', '114380') [('172544', 'Condo'), ('172545', 'Condo')]
+  ('Hamden', '2024-02-22T00:00:00.000', '110000.00', '34930.00') [('230343', 'Condo'), ('230345', 'Condo')]
+  ('New Haven', '2024-08-07T00:00:00.000', '375000.00', '121030.00') [('230884', 'Two Family'), ('230886', 'Two Family')]
+
+residential-type blank but propertytype residential: 0
+blank both, uncoded, by year: Counter({2019: 313, 2018: 309, 2017: 222, 2020: 206, 2016: 53})

@@ -64,9 +64,9 @@ metrics:
     plausible_range: [1000, 4000]
 
   - id: ami_1person
-    label: 1-person base for the AMI ladder (computed from HUD's 50% limit)
+    label: 1-person base for the AMI ladder (computed; HUD does not publish it)
     source_ids: [hud_income_limits]
-    formula: HUD's published 1-person 50% limit x 2. (Method set in build.yaml.)
+    formula: Set by ladder.method in build.yaml. The methodology states the one in use.
     function: ladder_base
     unit: dollars per year
     rounding: none
@@ -74,7 +74,7 @@ metrics:
     plausible_range: [56000, 175000]
 
   - id: ladder
-    label: AMI ladder rung, 1 person (computed from HUD's 50% limit)
+    label: AMI ladder rung, 1 person (computed; HUD does not publish it)
     source_ids: [hud_income_limits]
     formula: 1-person base x rung percent.
     function: ladder_rung
@@ -113,32 +113,43 @@ metrics:
     display_format: $1.23
     plausible_range: [19, 87]
 
-  - id: sale_price_base
-    label: Median recorded residential sale price, base year
+  - id: sale_year
+    label: Years compared for sale prices
     source_ids: [ct_opm_sales]
-    formula: Median price of residential sales recorded in the base year, excluding every sale with a non-use code.
+    formula: 2019 and 2024, or 2020 and 2025 if either of those is incomplete. 2019 means October 2018 through September 2019.
+    function: years_to_compare
+    unit: year
+    rounding: none
+    display_format: "2019"
+    suppression_rule: No pair of years in which both have sales in all 12 months and at least 20 sales.
+    plausible_range: [2019, 2025]
+
+  - id: sale_price_base
+    label: Median recorded residential sale price, earlier year
+    source_ids: [ct_opm_sales]
+    formula: Median price of residential sales recorded October through September, excluding every sale with a non-use code.
     function: sale_summary
     unit: dollars
     rounding: nearest dollar
     display_format: $1,234
-    suppression_rule: Fewer than 20 sales even after pooling 3 years.
+    suppression_rule: No pair of years in which both have sales in all 12 months and at least 20 sales.
     plausible_range: [50000, 5000000]
 
   - id: sale_price_latest
-    label: Median recorded residential sale price, latest full year
+    label: Median recorded residential sale price, later year
     source_ids: [ct_opm_sales]
-    formula: Median price of residential sales recorded in the latest full year, excluding every sale with a non-use code.
+    formula: Median price of residential sales recorded October through September, excluding every sale with a non-use code.
     function: sale_summary
     unit: dollars
     rounding: nearest dollar
     display_format: $1,234
-    suppression_rule: Fewer than 20 sales even after pooling 3 years.
+    suppression_rule: No pair of years in which both have sales in all 12 months and at least 20 sales.
     plausible_range: [75000, 6000000]
 
   - id: sale_count
     label: Number of sales behind a median sale price
     source_ids: [ct_opm_sales]
-    formula: Count of sales used, including pooled years.
+    formula: Count of sales recorded in the year, October through September.
     function: sale_summary
     unit: sales
     rounding: none
@@ -148,12 +159,12 @@ metrics:
   - id: sale_price_change
     label: Change in median recorded residential sale price
     source_ids: [ct_opm_sales]
-    formula: (Latest median / base median) - 1, as a percent.
+    formula: (Later median / earlier median) - 1, as a percent.
     function: percent_change
     unit: percent
     rounding: nearest 0.0001 in the spreadsheet, whole percent on flyers
     display_format: 12%
-    suppression_rule: Either median is suppressed.
+    suppression_rule: No pair of years in which both have sales in all 12 months and at least 20 sales.
     plausible_range: [-30, 250]
 
   - id: renters_cost_burdened
@@ -204,7 +215,7 @@ state_metrics:
   - id: state_median_1person
     label: State median income, 1 person
     source_ids: [hud_income_limits_state]
-    formula: HUD's published statewide 1-person 50% limit x 2, the same method as the town ladder.
+    formula: HUD's published statewide 1-person 50% limit x 2.
     function: state_median
     unit: dollars per year
     rounding: none

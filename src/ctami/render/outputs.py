@@ -7,6 +7,7 @@ from pathlib import Path
 from ctami.config import ROOT, Config
 from ctami.numbers import format_dollars
 from ctami.render.typst import compile_pdf
+from ctami.render.wording import ladder_method
 from ctami.snapshots import sha256
 from ctami.transform.statewide import statewide_values
 from ctami.transform.tidy import LONG_CSV, plain
@@ -18,12 +19,15 @@ TEMPLATE = ROOT / "templates" / "methodology.typ"
 def methodology_data(config: Config) -> dict:
     """Everything printed in the methodology, taken from config/ and the pinned snapshots."""
     build, sales = config.build, config.build.sales
+    pairs = ", then ".join(f"{first} and {last}" for first, last in sales.year_pairs)
     cited = {i for m in config.metrics + config.state_metrics for i in m.source_ids}
     town = next(t for t in read_towns() if t["town"] == "New Haven")
     example = {"geoid": town["new_geoid"], "oews_area": town["oews_area_code"]}
     state_page = next(
         s.check_url for s in config.sources if s.id == "hud_income_limits_state"
     )
+    method = ladder_method(build.ladder)
+    formulas = {"ami_1person": f"{method[0].upper()}{method[1:]}."}
     statewide = []
     for value in statewide_values(config):
         constant = config.constants.get(value.id)
@@ -44,7 +48,7 @@ def methodology_data(config: Config) -> dict:
         "org": build.branding.org_name,
         "towns": sorted(build.flyer_towns),
         "metrics": [
-            {"label": m.label, "id": m.id, "formula": m.formula, "rounding": m.rounding,
+            {"label": m.label, "id": m.id, "formula": formulas.get(m.id, m.formula), "rounding": m.rounding,
              "rule": m.suppression_rule or "", "sources": ", ".join(m.source_ids)}
             for m in config.metrics + config.state_metrics
         ],
@@ -64,11 +68,14 @@ def methodology_data(config: Config) -> dict:
             "as an unreliable guide to value. Codes: "
             + "; ".join(f"{code} {name}" for code, name in sorted(sales.non_use_codes.items()))
             + ".",
-            f"If a town has fewer than {sales.min_sales} usable sales in a year, the years before "
-            f"and after are added. If there are still fewer than {sales.min_sales}, no price is "
-            "printed.",
-            "Towns carrying out a property revaluation may not report sales for about a year. If "
-            "usable sales appear in nine or fewer months of a year, the flyer says which months.",
+            "Sale years run October through September, as the state collects them, and are named "
+            "by the year they end in: 2019 is October 2018 through September 2019.",
+            "Some towns are missing a whole year, often during a property revaluation. Each town "
+            f"uses the first of these pairs in which both years are complete: {pairs}. A year is "
+            f"complete if it has usable sales in all 12 months and at least {sales.min_sales} in "
+            "total. If no pair is complete, no price is printed. Do not rank towns that use "
+            "different pairs against each other.",
+            "A median price can also move because a different mix of homes sold.",
             "Census percentages are estimates from a sample. A caution is printed if the "
             f"coefficient of variation is above {build.acs_max_cv} or the margin of error is above "
             f"{plain(build.acs_caution_moe)} points. Above {plain(build.acs_max_moe)} points, the "

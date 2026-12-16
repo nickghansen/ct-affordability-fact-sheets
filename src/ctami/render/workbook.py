@@ -19,7 +19,7 @@ from openpyxl.utils import get_column_letter
 
 from ctami.config import Config, Sales
 from ctami.render.factsheet import read_values
-from ctami.render.wording import partial_year_note, pooled_note
+from ctami.render.wording import ladder_method, sale_years_note
 from ctami.transform import acs, alice, opm
 from ctami.transform.statewide import statewide_values
 from ctami.transform.tidy import LONG_CSV
@@ -82,19 +82,19 @@ class Sheet:
         self.ws.auto_filter.ref = self.ws.dimensions
 
 
-def sales_links(town: str, year: int, pooled: bool, rules: Sales) -> tuple[str, str]:
+def sales_links(town: str, year: int, rules: Sales) -> tuple[str, str]:
     """Two data.ct.gov links: the state's own median and count, and the list of sales.
 
     The filters repeat opm.usable_sales: listed home types, no non-use code, and dates in
-    the year. A few dates have a two-digit year (0024 for 2024), so both are matched.
+    the 12 months ending September 30. A few dates have a two-digit year (0024 for 2024), so
+    both are matched.
     """
     if rules.keep_non_use_codes:
         raise ValueError("sales_links assumes every sale with a non-use code is excluded")
-    first, last = (year - 1, year + 1) if pooled else (year, year)
     types = ",".join(f"'{t}'" for t in rules.residential_types)
     dates = " or ".join(
-        f"daterecorded between '{a:04}-01-01T00:00:00' and '{b:04}-12-31T23:59:59'"
-        for a, b in ((first, last), (first - 2000, last - 2000))
+        f"daterecorded between '{y - 1:04}-10-01T00:00:00' and '{y:04}-09-30T23:59:59'"
+        for y in (year, year - 2000)
     )
     where = (f"where town='{town}' and nonusecode is null and residentialtype in({types}) "
              f"and ({dates})")
@@ -127,10 +127,11 @@ def build_workbook(config: Config) -> tuple[Workbook, dict]:
         )
 
     glance = Sheet(book, "At a glance", [
-        "Town", f"Median sale price {rules.base_year}", f"Median sale price {rules.latest_year}",
+        "Town", "Sale years compared (October to September)", "Median sale price, earlier year",
+        "Median sale price, later year",
         "Change in price", "Renters cost burdened", "Homeowners cost burdened",
         "Below ALICE Threshold",
-    ], [18, 16, 16, 13, 15, 15, 15], answers)
+    ], [18, 22, 16, 16, 13, 15, 15, 15], answers)
     numbers = Sheet(book, "Town numbers", [
         "Town", "Figure", "Value", "Open the source", "Second link", "What to look for",
         "How it is worked out", "Source", "Margin of error (points)", "Caution",
@@ -143,14 +144,16 @@ def build_workbook(config: Config) -> tuple[Workbook, dict]:
         "All households", "Row in ALICE file",
     ], [18, 14, 14, 14, 14, 14, 14, 14, 12], answers)
     sold = Sheet(book, "Home sales", [
-        "Town", "Used for", "Date recorded", "Sale price", "Type", "Serial number", "List year",
-    ], [18, 12, 14, 14, 16, 14, 10], answers)
+        "Town", "Year (October to September)", "Date recorded", "Sale price", "Type", "Serial number", "List year",
+    ], [18, 15, 14, 14, 16, 14, 10], answers)
 
     census = acs.read_records(build, sources["census_acs5"])
     alice_records = alice.read_records(sources["united_way_alice"])
     sale_records = opm.usable_records(opm.read_sales(build, "ct_opm_sales"), rules)
 
     count_rows, sale_ranges = {}, {}
+    compared = {n: (int(values[n]["sale_year_base"]), int(values[n]["sale_year_latest"]))
+                for n in names}
     for name in names:
         geoid, row = towns[name]["new_geoid"], counts.next_row
         count_rows[name] = row
@@ -166,9 +169,9 @@ def build_workbook(config: Config) -> tuple[Workbook, dict]:
             counts.put(row, column, record[key], COUNT)
             column += 1
         counts.put(row, column, record["Sheet row"], "0")
-        for year in (rules.base_year, rules.latest_year):
+        for year in compared[name]:
             first = sold.next_row
-            chosen = opm.sales_for_year(sale_records[name], year, rules)
+            chosen = opm.sales_for_year(sale_records[name], year)
             for recorded, price, sale in sorted(
                 chosen, key=lambda s: (s[0], s[2]["listyear"], s[2]["serialnumber"], s[1])
             ):
@@ -204,32 +207,29 @@ def build_workbook(config: Config) -> tuple[Workbook, dict]:
     for name in names:
         v, f = values[name], flags[name]
         price_rows = []
-        for label, year in (("base", rules.base_year), ("latest", rules.latest_year)):
+        years = compared[name]
+        usual = rules.year_pairs[0]
+        years_note = sale_years_note(name, *years, usual) if years != tuple(usual) else ""
+        for label, year in zip(("base", "latest"), years):
             metric = f"sale_price_{label}"
-            notes = []
-            for flag in f[metric]:
-                if flag == "pooled_3yr":
-                    notes.append(pooled_note(year))
-                elif flag.startswith("partial_year "):
-                    notes.append(partial_year_note(name, year, flag.removeprefix("partial_year ")))
-            summary, listing = sales_links(name, year, "pooled_3yr" in f[metric], rules)
+            summary, listing = sales_links(name, year, rules)
             place = sale_ranges[name, year]
             price_rows.append(town_row(
-                name, f"Median recorded residential sale price, {year}",
+                name, f"Median recorded residential sale price, {year} (Oct {year - 1} to Sep {year})",
                 f"=ROUND(MEDIAN({place}),0)", DOLLARS, v[metric],
                 ("State's own median", summary), ("List of these sales (CSV)", listing),
                 f"A line of plain text: median_price {v[metric]:f}, number_of_sales "
                 f"{v[f'sale_count_{label}']:f}.",
                 f"Middle price of the {v[f'sale_count_{label}']:,f} sales in "
                 f"{place.replace(chr(39), '')}. Home sales without a non-use code.",
-                "ct_opm_sales", " ".join(notes),
+                "ct_opm_sales", years_note,
             ))
         base, latest = price_rows
         row = town_row(
-            name, f"Change in sale price, {rules.base_year} to {rules.latest_year}",
+            name, f"Change in sale price, {years[0]} to {years[1]}",
             f"=C{latest}/C{base}-1", PERCENT, v["sale_price_change"] / 100, ("", ""), ("", ""),
             "Uses the two prices above.", "Latest price / earlier price - 1.", "ct_opm_sales",
-            "See the two prices above." if f["sale_price_change"] else "",
+            years_note,
         )
         refs = [base, latest, row]
         at = count_rows[name]
@@ -267,13 +267,14 @@ def build_workbook(config: Config) -> tuple[Workbook, dict]:
         ))
         row = glance.next_row
         glance.put(row, 1, name)
+        glance.put(row, 2, f"{years[0]} and {years[1]}")
         metrics = ("sale_price_base", "sale_price_latest", "sale_price_change",
                    "renters_cost_burdened", "owners_cost_burdened", "alice_below_threshold")
-        for column, (metric, ref) in enumerate(zip(metrics, refs), start=2):
+        for column, (metric, ref) in enumerate(zip(metrics, refs), start=3):
             if v[metric] is None:
                 glance.put(row, column, "Not reliable")
             else:
-                money = column < 4
+                money = column < 5
                 glance.put(row, column, f"='Town numbers'!C{ref}", DOLLARS if money else PERCENT,
                            v[metric] if money else v[metric] / 100)
 
@@ -282,7 +283,8 @@ def build_workbook(config: Config) -> tuple[Workbook, dict]:
         sheet.add_filter()
     book.move_sheet("Source counts", 2)
     book.move_sheet("Home sales", 2)
-    write_start(start, config, names)
+    odd = [n for n in names if compared[n] != tuple(rules.year_pairs[0])]
+    write_start(start, config, names, " and ".join(odd))
     return book, answers
 
 
@@ -339,10 +341,16 @@ def add_shared(config, book, answers, names, values, towns, check_url) -> None:
     same = "As published."
     add("Area Median Income, family of four", "={p}", DOLLARS, v["ami_4person"], v["ami_4person"],
         DOLLARS, hud, none, "Median Family Income.", same, cite)
-    doubled = "HUD does not publish a 1-person median. This is twice its 50% limit."
-    base_row = add("Area Median Income, 1 person", "={p}*2", DOLLARS, v["ami_1person"],
-                   v["il50_p1"], DOLLARS, hud, none, "Very Low (50%) row, 1 person.",
-                   "Published limit x 2.", cite, doubled)
+    if build.ladder.method == "published_50_limit_doubled":
+        base_formula, base_from = "={p}*2", v["il50_p1"]
+        base_look = "Very Low (50%) row, 1 person."
+    else:
+        base_formula, base_from = f"={{p}}*{build.ladder.one_person_factor}", v["ami_4person"]
+        base_look = "Median Family Income."
+    method = ladder_method(build.ladder)
+    base_row = add("Area Median Income, 1 person", base_formula, DOLLARS, v["ami_1person"],
+                   base_from, DOLLARS, hud, none, base_look, f"{method[0].upper()}{method[1:]}.",
+                   cite, "HUD does not publish a 1-person median.")
     for size in (1, 2, 4):
         who = "1 person" if size == 1 else f"{size} people"
         add(f"Low-income limit (80%), {who}", "={p}", DOLLARS, v[f"il80_p{size}"],
@@ -359,7 +367,7 @@ def add_shared(config, book, answers, names, values, towns, check_url) -> None:
         add(f"{label}, 1 person", "={p}", DOLLARS, v[f"il{pct}_p1"], v[f"il{pct}_p1"], DOLLARS,
             hud, none, f"{words}, 1 person.", same, cite)
     cite = sources["hud_fmr"].citation_text
-    add("2-bedroom Fair Market Rent, per month", "={p}", DOLLARS, v["fmr_2br"], v["fmr_2br"],
+    add("2-bedroom Fair Market Rent, FY 2026, per month", "={p}", DOLLARS, v["fmr_2br"], v["fmr_2br"],
         DOLLARS, rent, newer, "FY 2026 FMR row, Two-Bedroom.", same, cite, newer_note)
     add("Hourly pay needed for that rent", f"=ROUND({{p}}*12/{portion}/{hours},2)", CENTS,
         v["housing_wage_2br"], v["fmr_2br"], DOLLARS, rent, newer, "FY 2026 FMR row, Two-Bedroom.",
@@ -408,9 +416,8 @@ def add_shared(config, book, answers, names, values, towns, check_url) -> None:
         ladder.put(row, 5, "Yes" if v[f"ladder_{pct}"] in published else None)
 
 
-def write_start(ws, config: Config, names: list[str]) -> None:
+def write_start(ws, config: Config, names: list[str], odd: str) -> None:
     """The first sheet: what is here and how to use it."""
-    rules = config.build.sales
     lines = [
         ("Housing affordability figures, with sources", "title"),
         (f"{len(names)} South Central Connecticut towns, {config.build.flyer_year}", ""),
@@ -426,16 +433,18 @@ def write_start(ws, config: Config, names: list[str]) -> None:
          f"{len(names)} towns.", ""),
         ("Income ladder: 20% to 150% of median income for one person.", ""),
         ("Source counts: household counts behind the percentages.", ""),
-        (f"Home sales: every sale behind the {rules.base_year} and {rules.latest_year} median "
-         "prices.", ""),
+        ("Home sales: every sale behind the median prices.", ""),
         ("", ""),
         ("Colors", "head"),
         ("Blue numbers are copied from a source. Black and green numbers are formulas; green "
          "ones use another sheet.", ""),
         ("", ""),
         ("Before you publish", "head"),
-        ("Read the Caution column on \"Town numbers\". Some towns have sales for only part of a "
-         "year, so their price change is less certain.", ""),
+        ("Read the Caution column on \"Town numbers\".", ""),
+        ("Sale years run October through September, as the state collects them. 2019 means October "
+         "2018 through September 2019.", ""),
+        (f"Do not rank every town by price change. {odd} use different years, because the state's "
+         "data is incomplete for the usual ones.", ""),
         ("Call these sale prices, not home values. They cover only homes that sold.", ""),
         ("Permission: United For ALICE's website terms ask for written consent before its "
          "content is republished. The terms are linked below.", ""),

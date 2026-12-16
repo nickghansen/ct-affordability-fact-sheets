@@ -1,0 +1,49 @@
+## A. flip ladder.method to the spec default
+PASS: see build/validation_report.md
+Wrote build/pdf/Branford-Affordability-Fact-Sheet-2026.pdf
+Branford’s Area Median Income (AMI) is $123,200 for a family of four, and about $86,240 for an individual.2,b
+['The state’s 2024 data for Branford has usable sales from January through September only.', 'HUD does not publish a 1-person median. This is twice HUD’s 1-person very low income (50%) limit.']
+100% of AMI for one person ($86,240) is computed as twice HUD’s published 1-person 50% limit. Rungs are rounded to the nearest $50; hourly p
+[(100, '$86,250 ($41.47/hr)', False), (80, '$69,000 ($33.17/hr)', False), (50, '$43,100 ($20.72/hr)', False), (30, '$25,850 ($12.43/hr)', False)]
+67:    label: 1-person base for the AMI ladder (computed from HUD's 50% limit)
+69:    formula: HUD's published 1-person 50% limit x 2. (Method set in build.yaml.)
+77:    label: AMI ladder rung, 1 person (computed from HUD's 50% limit)
+207:    formula: HUD's published statewide 1-person 50% limit x 2, the same method as the town ladder.
+## B. AI reached by importlib + unlisted host
+.....                                                                    [100%]
+5 passed in 0.26s
+## C. wrong constant (poverty 15960 -> 18960, quote unchanged)
+PASS: see build/validation_report.md
+........................................................................ [ 57%]
+........................................................................ [ 86%]
+..................................                                       [100%]
+250 passed in 51.35s
+## D. Hartford given New Haven's HUD code (name untouched) in towns.csv
+Hartford,0900337070,0911037070,Hartford County,Capitol Planning Region,METRO35300M35300,"Hartford-West Hartford-East Hartford, CT MSA",METRO25540M25540,"Hartford-West Hartford-East Hartford, CT MSA",0025540,"Hartford-West Hartford-East Hartford, CT"
+PASS: see build/validation_report.md
+Wrote build/pdf/Branford-Affordability-Fact-Sheet-2026.pdf
+True
+=========================== short test summary info ============================
+FAILED tests/test_render.py::test_area_list_is_the_towns_own_area - Assertion...
+FAILED tests/test_render.py::test_areas_with_mixed_limits_say_so - AssertionE...
+FAILED tests/test_towns.py::test_committed_file_matches_a_fresh_build - Asser...
+3 failed, 247 passed in 56.14s
+## E. every source_id in town_metrics.csv replaced by a bogus one
+PASS: see build/validation_report.md
+Wrote build/pdf/Branford-Affordability-Fact-Sheet-2026.pdf
+tests/test_phase2.py:21: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_phase2.py::test_committed_tables_match_a_fresh_build - Asse...
+1 failed, 249 passed in 56.20s
+## F. edit raw Branford limit AND its manifest hash
+Wrote 169 towns to data/reference/towns.csv
+Wrote 12844 values to data/processed/town_metrics.csv
+PASS: see build/validation_report.md
+FAILED tests/test_hud.py::test_validation_catches_bad_values[Branford,il80_p1,69750,-Branford,il80_p1,1,-outside]
+FAILED tests/test_render.py::test_areas_with_mixed_limits_say_so - AssertionE...
+FAILED tests/test_render.py::test_two_full_builds_are_identical - ValueError:...
+FAILED tests/test_render.py::test_workbook_has_a_link_for_every_number - Valu...
+FAILED tests/test_render.py::test_workbook_matches_the_flyer_data - ValueErro...
+6 failed, 244 passed in 38.57s
+
+[exited with code 0]

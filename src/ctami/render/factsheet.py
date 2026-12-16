@@ -26,10 +26,7 @@ CHART_LOW, CHART_HIGH = 5, 155
 POINTS_PER_PERCENT = Decimal("3.65")
 LABEL_SPACING = Decimal("15.5")
 
-DOUBLED = (
-    "HUD does not publish a 1-person median. This is twice HUD’s 1-person very low income "
-    "(50%) limit."
-)
+NO_1_PERSON_MEDIAN = "HUD does not publish a 1-person median. This is"
 
 
 class Notes:
@@ -126,32 +123,29 @@ def page_one(config: Config, town: dict, towns: list[dict], values: dict, flags:
     sales = config.build.sales
     limits, rent = "hud_income_limits", "hud_fmr"
 
-    def price_markers() -> list[str]:
-        markers = [notes.source("ct_opm_sales")]
-        for label, year in (("base", sales.base_year), ("latest", sales.latest_year)):
-            for flag in flags[name][f"sale_price_{label}"]:
-                if flag == "pooled_3yr":
-                    markers.append(notes.remark(wording.pooled_note(year)))
-                elif flag.startswith("partial_year "):
-                    months = flag.removeprefix("partial_year ")
-                    markers.append(notes.remark(wording.partial_year_note(name, year, months)))
-        return markers
-
     change = v["sale_price_change"]
+    if change is not None:
+        years = int(v["sale_year_base"]), int(v["sale_year_latest"])
+        price_markers = [
+            notes.source("ct_opm_sales"),
+            notes.remark(wording.sale_years_note(name, *years, sales.year_pairs[0])),
+        ]
     if change is None:
         headline = rich(
-            f"Too few homes sell in {name} each year to report a reliable median sale price.",
+            f"Too few sales are on record in {name} to report a reliable median sale price.",
             notes.source("ct_opm_sales"),
         )
     else:
         headline = rich(
             wording.price_headline(
-                name, format_dollars(v["sale_price_base"]), sales.base_year,
-                format_dollars(v["sale_price_latest"]), sales.latest_year, change,
+                name, format_dollars(v["sale_price_base"]), years[0],
+                format_dollars(v["sale_price_latest"]), years[1], change,
             ),
-            *price_markers(),
+            *price_markers,
         )
-    doubled = notes.remark(DOUBLED)
+    doubled = notes.remark(
+        f"{NO_1_PERSON_MEDIAN} {wording.ladder_method(config.build.ladder)}."
+    )
     ami = rich(
         f"{wording.possessive(name)} Area Median Income (AMI) is "
         f"{format_dollars(v['ami_4person'])} for a family of four, and about "
@@ -197,10 +191,11 @@ def page_one(config: Config, town: dict, towns: list[dict], values: dict, flags:
     )]
     if change is not None:
         facts.append(rich(
-            wording.price_fact(sales.base_year, sales.latest_year, change), *price_markers()
+            wording.price_fact(*years, change), *price_markers
         ))
+    rent_year = next(s.vintage for s in config.sources if s.id == rent).removeprefix("FY")
     facts.append(rich(
-        f"To afford a 2-bedroom home at HUD’s Fair Market Rent of "
+        f"To afford a 2-bedroom home at HUD’s {rent_year} Fair Market Rent of "
         f"{format_dollars(v['fmr_2br'])} a month, a person needs to earn "
         f"**{format_dollars(v['housing_wage_2br'], cents=True)} an hour**, working 40 hours a week.",
         notes.source(rent),
@@ -268,12 +263,16 @@ def page_two(config: Config, town: dict, v: dict, notes: Notes) -> dict:
     for s in statewide_values(config):
         source = s.id if s.id in config.constants else "hud_income_limits_state"
         items.append((s.annual, s.label, source, True))
+    # The statewide figure always uses this method, whatever the towns use.
+    state_note = (
+        f"{NO_1_PERSON_MEDIAN} twice HUD’s published 1-person very low income (50%) limit."
+    )
     items.sort(key=lambda item: (-item[0], item[1]))
     actual = [height(item[0]) for item in items]
     markers = [
         {"label": rich(
             f"{label} – **{format_dollars(dollars)}**", notes.source(source),
-            *([notes.remark(DOUBLED)] if source == "hud_income_limits_state" else []),
+            *([notes.remark(state_note)] if source == "hud_income_limits_state" else []),
         ),
          "highlight": highlight, "y": points(y), "label_y": points(label_y)}
         for (dollars, label, source, highlight), y, label_y
@@ -287,8 +286,8 @@ def page_two(config: Config, town: dict, v: dict, notes: Notes) -> dict:
         "bands": bands,
         "markers": markers,
         "explainer": rich(
-            f"100% of AMI for one person ({format_dollars(base)}) is computed as twice HUD’s "
-            "published 1-person 50% limit. Rungs are rounded to the nearest $50; hourly pay "
+            f"100% of AMI for one person ({format_dollars(base)}) is "
+            f"{wording.ladder_method(ladder)}. Rungs are rounded to the nearest $50; hourly pay "
             "assumes 2,080 hours a year. Rungs marked HUD equal a published HUD limit. Shaded "
             f"income bands use HUD’s published limits. Wages are medians for the {area} area.",
             notes.source("hud_income_limits"), notes.source("bls_oews_wages"),

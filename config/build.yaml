@@ -65,10 +65,14 @@ branding:
   logos: []
 
 sales:
-  base_year: 2018
-  latest_year: 2024        # latest complete calendar year; the data ends 2025-09-30
-  min_sales: 20            # fewer sales than this: pool 3 years centered on the year
-  # Still fewer than min_sales after pooling: the figure is suppressed.
+  # The state collects sales in years that run October through September, named here by
+  # the year they end in: 2019 is October 2018 through September 2019. Some towns are
+  # missing a whole year, so calendar years would compare unlike months. Each town uses
+  # the first pair in which both years are complete. Always five years apart.
+  year_pairs: [[2019, 2024], [2020, 2025]]
+  # A year is complete if it has usable sales in all 12 months and at least this many.
+  # A town with no complete pair gets no sale price.
+  min_sales: 20
   # Records with no residential type (including all whose property type is blank)
   # are left out, because we cannot tell whether they are homes.
   residential_types: [Single Family, Condo, Two Family, Three Family, Four Family]
