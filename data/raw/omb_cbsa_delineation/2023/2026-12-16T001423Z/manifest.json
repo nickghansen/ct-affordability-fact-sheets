@@ -1,0 +1,13 @@
+{
+  "files": [
+    {
+      "http_status": 200,
+      "name": "delineation.xlsx",
+      "retrieved_at": "2026-12-16T00:14:23Z",
+      "sha256": "952c4b1e78acbb54e6ec9412434b7602fedacbf021736351a63c181bdb753629",
+      "url": "https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2023/delineation-files/list1_2023.xlsx"
+    }
+  ],
+  "source_id": "omb_cbsa_delineation",
+  "vintage": "2023"
+}

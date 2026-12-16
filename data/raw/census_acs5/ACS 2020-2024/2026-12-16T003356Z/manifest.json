@@ -1,0 +1,20 @@
+{
+  "files": [
+    {
+      "http_status": 200,
+      "name": "B25070.json",
+      "retrieved_at": "2026-12-16T00:33:57Z",
+      "sha256": "343e75711a2e7f0543b5ee4c0bfb51e9350e4684efd60d250e632a4ff9ada64a",
+      "url": "https://api.census.gov/data/2024/acs/acs5?get=NAME,group(B25070)&for=county%20subdivision:*&in=state:09"
+    },
+    {
+      "http_status": 200,
+      "name": "B25091.json",
+      "retrieved_at": "2026-12-16T00:33:58Z",
+      "sha256": "5b1c20bacfbd30b0d365282507f39c17b305dbeb9dc6367a86363b8827e18bf8",
+      "url": "https://api.census.gov/data/2024/acs/acs5?get=NAME,group(B25091)&for=county%20subdivision:*&in=state:09"
+    }
+  ],
+  "source_id": "census_acs5",
+  "vintage": "ACS 2020-2024"
+}

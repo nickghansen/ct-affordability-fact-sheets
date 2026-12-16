@@ -1,0 +1,83 @@
+{
+  "files": [
+    {
+      "http_status": 200,
+      "name": "count.json",
+      "retrieved_at": "2026-12-16T00:33:58Z",
+      "sha256": "f1b66b908d776100e2324cd66a4f1a72e00509f00fe6ebb56a85bb9258816665",
+      "url": "https://data.ct.gov/resource/5mzw-sjtu.json?$select=count(*)&$where=listyear%20%3E%3D%202016"
+    },
+    {
+      "http_status": 200,
+      "name": "sales_001.csv",
+      "retrieved_at": "2026-12-16T00:34:11Z",
+      "sha256": "a3550cde17c1807d62328efcb4f99a38f6f7647c81666b11a696dd23b27d8f71",
+      "url": "https://data.ct.gov/resource/5mzw-sjtu.csv?$select=serialnumber,listyear,daterecorded,town,assessedvalue,saleamount,propertytype,residentialtype,nonusecode&$where=listyear%20%3E%3D%202016&$order=:id&$limit=50000&$offset=0"
+    },
+    {
+      "http_status": 200,
+      "name": "sales_002.csv",
+      "retrieved_at": "2026-12-16T00:34:21Z",
+      "sha256": "dfb04a1e3db71f77002b814fe50133459930a6fd738ab057112b96465e33baa1",
+      "url": "https://data.ct.gov/resource/5mzw-sjtu.csv?$select=serialnumber,listyear,daterecorded,town,assessedvalue,saleamount,propertytype,residentialtype,nonusecode&$where=listyear%20%3E%3D%202016&$order=:id&$limit=50000&$offset=50000"
+    },
+    {
+      "http_status": 200,
+      "name": "sales_003.csv",
+      "retrieved_at": "2026-12-16T00:34:23Z",
+      "sha256": "48cdcb55312466077f4a685e65f36a53fd85888234c84ea14992b6521c97bdfe",
+      "url": "https://data.ct.gov/resource/5mzw-sjtu.csv?$select=serialnumber,listyear,daterecorded,town,assessedvalue,saleamount,propertytype,residentialtype,nonusecode&$where=listyear%20%3E%3D%202016&$order=:id&$limit=50000&$offset=100000"
+    },
+    {
+      "http_status": 200,
+      "name": "sales_004.csv",
+      "retrieved_at": "2026-12-16T00:34:34Z",
+      "sha256": "7bf133bca9af768c14c32b4de16737b01361b8b5027f7da30b4fbae70c03cb17",
+      "url": "https://data.ct.gov/resource/5mzw-sjtu.csv?$select=serialnumber,listyear,daterecorded,town,assessedvalue,saleamount,propertytype,residentialtype,nonusecode&$where=listyear%20%3E%3D%202016&$order=:id&$limit=50000&$offset=150000"
+    },
+    {
+      "http_status": 200,
+      "name": "sales_005.csv",
+      "retrieved_at": "2026-12-16T00:34:36Z",
+      "sha256": "85b9366b5efd360cc9bdf506b2a871b4f93b01076487faa8f23b3baa9c03e335",
+      "url": "https://data.ct.gov/resource/5mzw-sjtu.csv?$select=serialnumber,listyear,daterecorded,town,assessedvalue,saleamount,propertytype,residentialtype,nonusecode&$where=listyear%20%3E%3D%202016&$order=:id&$limit=50000&$offset=200000"
+    },
+    {
+      "http_status": 200,
+      "name": "sales_006.csv",
+      "retrieved_at": "2026-12-16T00:34:38Z",
+      "sha256": "c6ab1dfe873032a852f5f8ad0293905a42a016afc54757247581a1796cb48f7e",
+      "url": "https://data.ct.gov/resource/5mzw-sjtu.csv?$select=serialnumber,listyear,daterecorded,town,assessedvalue,saleamount,propertytype,residentialtype,nonusecode&$where=listyear%20%3E%3D%202016&$order=:id&$limit=50000&$offset=250000"
+    },
+    {
+      "http_status": 200,
+      "name": "sales_007.csv",
+      "retrieved_at": "2026-12-16T00:34:44Z",
+      "sha256": "901bb7aaccf062c11a4596e5ba4fb29822236de7a364f306eb6b4dea6872a5e9",
+      "url": "https://data.ct.gov/resource/5mzw-sjtu.csv?$select=serialnumber,listyear,daterecorded,town,assessedvalue,saleamount,propertytype,residentialtype,nonusecode&$where=listyear%20%3E%3D%202016&$order=:id&$limit=50000&$offset=300000"
+    },
+    {
+      "http_status": 200,
+      "name": "sales_008.csv",
+      "retrieved_at": "2026-12-16T00:34:46Z",
+      "sha256": "c9d1321f503fd249c7dff611376751b1c0aeca96246a726bb33f264604ad5649",
+      "url": "https://data.ct.gov/resource/5mzw-sjtu.csv?$select=serialnumber,listyear,daterecorded,town,assessedvalue,saleamount,propertytype,residentialtype,nonusecode&$where=listyear%20%3E%3D%202016&$order=:id&$limit=50000&$offset=350000"
+    },
+    {
+      "http_status": 200,
+      "name": "sales_009.csv",
+      "retrieved_at": "2026-12-16T00:34:48Z",
+      "sha256": "4ce4ae3c8b94651ba2dc697f3b7cd158818f3f393f5d645b2ae83f569f8e00ee",
+      "url": "https://data.ct.gov/resource/5mzw-sjtu.csv?$select=serialnumber,listyear,daterecorded,town,assessedvalue,saleamount,propertytype,residentialtype,nonusecode&$where=listyear%20%3E%3D%202016&$order=:id&$limit=50000&$offset=400000"
+    },
+    {
+      "http_status": 200,
+      "name": "sales_010.csv",
+      "retrieved_at": "2026-12-16T00:34:52Z",
+      "sha256": "b6303fa97c62d9ec89e19ab63de8d032acdc35a7d74a0d8d4ae5d84e5e8dc630",
+      "url": "https://data.ct.gov/resource/5mzw-sjtu.csv?$select=serialnumber,listyear,daterecorded,town,assessedvalue,saleamount,propertytype,residentialtype,nonusecode&$where=listyear%20%3E%3D%202016&$order=:id&$limit=50000&$offset=450000"
+    }
+  ],
+  "source_id": "ct_opm_sales",
+  "vintage": "GL2024"
+}

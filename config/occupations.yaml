@@ -1,0 +1,13 @@
+# The same occupations are used for every town. Wage: OEWS annual median.
+# Codes and titles checked on 2026-12-15 against bls.gov/oes.
+occupations:
+  - {soc_code: 25-2021, label: Elementary school teacher}
+  - {soc_code: 21-1021, label: Child and family social worker}
+  - {soc_code: 29-1123, label: Physical therapist}
+  - {soc_code: 29-1141, label: Registered nurse}
+  - {soc_code: 31-1131, label: Nursing assistant}
+  - {soc_code: 37-2012, label: Maid or housekeeping cleaner}
+  - {soc_code: 47-2061, label: Construction laborer}
+  - {soc_code: 35-2014, label: Restaurant cook}
+  - {soc_code: 41-2031, label: Retail salesperson}
+  - {soc_code: 33-3051, label: Police officer}

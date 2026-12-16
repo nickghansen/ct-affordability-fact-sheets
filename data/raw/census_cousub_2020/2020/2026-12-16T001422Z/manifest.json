@@ -1,0 +1,13 @@
+{
+  "files": [
+    {
+      "http_status": 200,
+      "name": "cousub2020.txt",
+      "retrieved_at": "2026-12-16T00:14:22Z",
+      "sha256": "11e17600164c110d5ea0210450e5cf7fe68d857bf140ed2b64f3392833d426de",
+      "url": "https://www2.census.gov/geo/docs/reference/codes2020/cousub/st09_ct_cousub2020.txt"
+    }
+  ],
+  "source_id": "census_cousub_2020",
+  "vintage": "2020"
+}

@@ -1,0 +1,116 @@
+flyer_year: 2026
+
+# Creation date embedded in every PDF. Fixed here so rebuilds are identical.
+pdf_date: 2026-12-15
+
+# Towns to make flyers for: the South Central Regional Council of Governments (SCRCOG).
+# Data is built and checked for all 169 towns, so any town can be added here.
+flyer_towns:
+  - Bethany
+  - Branford
+  - East Haven
+  - Guilford
+  - Hamden
+  - Madison
+  - Meriden
+  - Milford
+  - New Haven
+  - North Branford
+  - North Haven
+  - Orange
+  - Wallingford
+  - West Haven
+  - Woodbridge
+
+# source_id -> snapshot folder under data/raw/<source_id>/. Transforms read only
+# these. `make fetch` never edits this list: pin a new snapshot here by hand.
+snapshots:
+  bls_oews_wages: 2025-05/2026-12-16T003452Z
+  census_acs5: ACS 2020-2024/2026-12-16T003356Z
+  census_cousub_2020: 2020/2026-12-16T001422Z
+  census_ct_crosswalk: 2022/2026-12-16T001422Z
+  census_gazetteer_cousub: 2025/2026-12-16T001422Z
+  ct_opm_sales: GL2024/2026-12-16T003358Z
+  hud_fmr: FY2026/2026-12-16T002115Z
+  hud_income_limits: FY2026/2026-12-16T002116Z
+  hud_income_limits_state: FY2026/2026-12-16T004510Z
+  omb_cbsa_delineation: 2023/2026-12-16T001423Z
+
+ladder:
+  # How to get the 1-person 100% figure, which HUD does not publish:
+  #   published_50_limit_doubled: HUD's published 1-person 50% limit x 2. Chosen
+  #     2026-12-15 so the 30/50/80% rungs agree with HUD's limits where possible.
+  #   four_person_median_x_factor: HUD 4-person median x one_person_factor. Its 80%
+  #     rung is more than $1,000 from HUD's limit in 68 towns.
+  method: published_50_limit_doubled
+  one_person_factor: "0.70"
+  first_pct: 20
+  last_pct: 150
+  step_pct: 10
+  round_to_dollars: 50
+
+# Quoted so they are read as exact decimals, never floats.
+hours_per_year: "2080"
+affordable_share_of_income: "0.30"
+
+# Blank items are simply not printed. No organization is named, because none has
+# adopted these flyers yet.
+branding:
+  org_name: ""
+  copyright_line: ""
+  call_to_action: ""
+  call_to_action_detail: ""
+  call_to_action_url: ""
+  # File names in templates/assets/, in order. Shown at the left of the header.
+  logos: []
+
+sales:
+  base_year: 2018
+  latest_year: 2024        # latest complete calendar year; the data ends 2025-09-30
+  min_sales: 20            # fewer sales than this: pool 3 years centered on the year
+  # Still fewer than min_sales after pooling: the figure is suppressed.
+  # Records with no residential type (including all whose property type is blank)
+  # are left out, because we cannot tell whether they are homes.
+  residential_types: [Single Family, Condo, Two Family, Three Family, Four Family]
+  # Assessors give a sale a non-use code when its price is not a reliable guide to
+  # value. Every coded sale is excluded unless its code is listed here.
+  keep_non_use_codes: []
+  # Every code in the data. A code missing from this list stops the build.
+  non_use_codes:
+    "01": Family
+    "02": Love and affection
+    "03": Inter corporation
+    "04": Correcting deed
+    "05": Deed date
+    "06": Portion of property
+    "07": Change in property
+    "08": Part interest
+    "09": Tax
+    "10": A will
+    "11": Court order
+    "12": Non-buildable lot
+    "13": Bankruptcy
+    "14": Foreclosure
+    "15": Government agency
+    "16": Charitable group
+    "17": Two towns
+    "18": In lieu of foreclosure
+    "19": Easement
+    "20": Cemetery
+    "21": Personal property exchange
+    "22": Money and personal property
+    "23": Zoning
+    "24": Plottage
+    "25": Other
+    "26": Rehabilitation deferred
+    "27": Crumbling foundation assessment reduction
+    "28": Use assessment
+    "29": No consideration
+    "30": Auction
+
+# An ACS percentage gets a caution footnote if its coefficient of variation is above
+# acs_max_cv, or its margin of error is above acs_caution_moe points. Above acs_max_moe
+# points it is not printed at all: Bethany's renter figure is 0% plus or minus 57.6.
+acs_max_cv: "0.30"
+acs_caution_moe: "20"
+acs_max_moe: "30"

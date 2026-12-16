@@ -1,0 +1,13 @@
+{
+  "files": [
+    {
+      "http_status": 200,
+      "name": "statedata.json",
+      "retrieved_at": "2026-12-16T00:45:12Z",
+      "sha256": "d13ba68305723917ea32de1e9e810a73b322a30695fc53eff15164a38079232d",
+      "url": "https://www.huduser.gov/hudapi/public/il/statedata/CT?year=2026"
+    }
+  ],
+  "source_id": "hud_income_limits_state",
+  "vintage": "FY2026"
+}

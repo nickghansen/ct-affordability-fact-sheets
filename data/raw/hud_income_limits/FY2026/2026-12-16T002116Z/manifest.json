@@ -1,0 +1,1189 @@
+{
+  "files": [
+    {
+      "http_status": 200,
+      "name": "0911001080.json",
+      "retrieved_at": "2026-12-16T00:21:18Z",
+      "sha256": "1f827f76c2f1667c7ec88500e3ea7b7305d20ed8c4230a4bcf364389c65bc38d",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911001080?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911002060.json",
+      "retrieved_at": "2026-12-16T00:21:19Z",
+      "sha256": "06ac7770ef1d58c7644da2169ee15dfae35afb0245fe434324929ce6ff129e9f",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911002060?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911004300.json",
+      "retrieved_at": "2026-12-16T00:21:20Z",
+      "sha256": "dec291868d3c41b105694e2c55aaf8279623468bd64738f760aad4e52c429a4a",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911004300?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911005910.json",
+      "retrieved_at": "2026-12-16T00:21:22Z",
+      "sha256": "b8676564d7b9de7875cf6c6914f6f7844449953a971a65c7b703e35d38111bc5",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911005910?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911006260.json",
+      "retrieved_at": "2026-12-16T00:21:23Z",
+      "sha256": "16de969c2ca829a939212a5b46f34a9c6e0a1bc7a1345a50db5344562d31064e",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911006260?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911012270.json",
+      "retrieved_at": "2026-12-16T00:21:24Z",
+      "sha256": "5fd9e80aff09b6080a8284e7a19870efd7de42f9d974946bc030fc61773ea3f7",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911012270?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911016400.json",
+      "retrieved_at": "2026-12-16T00:21:26Z",
+      "sha256": "a9105e700986f23ddd11065ba29934662035085c0ab7f681959be813011e9538",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911016400?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911017800.json",
+      "retrieved_at": "2026-12-16T00:21:27Z",
+      "sha256": "7cb162f53b74c34e9d045b657aa748d044c5730c489582c2dc8c8e2928a60eba",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911017800?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911022070.json",
+      "retrieved_at": "2026-12-16T00:21:28Z",
+      "sha256": "eaff802c6c31d2ead46b677979ff39363ff0b91f64adf2c26b2ac5736e2cf258",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911022070?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911022630.json",
+      "retrieved_at": "2026-12-16T00:21:30Z",
+      "sha256": "b0871827d71d5b1b2921e1057f88f86e2a85697919bf34fe03a35d722d653839",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911022630?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911024800.json",
+      "retrieved_at": "2026-12-16T00:21:31Z",
+      "sha256": "612c5fc5136aaa23c385b6df48e97ed8852af582d958cbe1805f4c0817e950f0",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911024800?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911025360.json",
+      "retrieved_at": "2026-12-16T00:21:32Z",
+      "sha256": "00d79885b430f80606536a2aa9bb8983216b3dd7198dd930545396e19fe44fd2",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911025360?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911025990.json",
+      "retrieved_at": "2026-12-16T00:21:33Z",
+      "sha256": "2a840007a779a55327f241d933b97dacedcfdc3f47417cf3573d65f58e96d8dd",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911025990?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911027600.json",
+      "retrieved_at": "2026-12-16T00:21:35Z",
+      "sha256": "7d69df16d26e164813b898734531a20b610bdb7da79a01fde80b1aed50232b7e",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911027600?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911031240.json",
+      "retrieved_at": "2026-12-16T00:21:36Z",
+      "sha256": "730fb24bd222e481f9699cd12609ea62914f05ebe71211d28b204b21ae4574fa",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911031240?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911032640.json",
+      "retrieved_at": "2026-12-16T00:21:37Z",
+      "sha256": "8efc0c75bac318b77f19b4d1f4462f61335163ac5a0b0ceaa13010811ded30d7",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911032640?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911037070.json",
+      "retrieved_at": "2026-12-16T00:21:39Z",
+      "sha256": "4bbab1bbad3beb9e3ab0d01c9c2d5f356fa9dfbbd7a1e1802d1c5f00b3ec1042",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911037070?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911037910.json",
+      "retrieved_at": "2026-12-16T00:21:40Z",
+      "sha256": "a0a4fafa70e029e3053737a444c3850bd10b499aa8c7d675f4aeba2cdef4563e",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911037910?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911044700.json",
+      "retrieved_at": "2026-12-16T00:21:41Z",
+      "sha256": "4a744ee4a6134a7b7f673fc856321418f8aa6bba9639d56b1c4361f29b75f8d4",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911044700?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911044910.json",
+      "retrieved_at": "2026-12-16T00:21:43Z",
+      "sha256": "5044a361721bd8147dfe372dee55337f021070f3b2d3e21e01779179b17f8a67",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911044910?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911045820.json",
+      "retrieved_at": "2026-12-16T00:21:44Z",
+      "sha256": "bf9f5089cecbd9f724dc9522f9438cae6adeea91cb60f300c6d96b20b2ec04b0",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911045820?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911050440.json",
+      "retrieved_at": "2026-12-16T00:21:45Z",
+      "sha256": "729c216f23d9054e6b043b44e62c700424be265fc0d30bc8764a53d5f56e0864",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911050440?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911052140.json",
+      "retrieved_at": "2026-12-16T00:21:47Z",
+      "sha256": "f62a7e74bb7cba862092009df573fe0ee2e10f0dad39efc09e3e0fcb0fb53382",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911052140?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911060120.json",
+      "retrieved_at": "2026-12-16T00:21:48Z",
+      "sha256": "0dfd96ca307a9e9d0ac46ee206fdfe32e8635b90ef4bf25700b316afe323e20c",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911060120?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911065370.json",
+      "retrieved_at": "2026-12-16T00:21:49Z",
+      "sha256": "ae523fd4796bdc64423954218dc1b10bec7abb501dc3a1c920cc216e3ca6978f",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911065370?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911068940.json",
+      "retrieved_at": "2026-12-16T00:21:50Z",
+      "sha256": "e87a16ad7aa389cb38e59644596f0094c559ccd5fc886eb352b51166d914f027",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911068940?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911069220.json",
+      "retrieved_at": "2026-12-16T00:21:52Z",
+      "sha256": "b2696892ecf197f0b522bb40c25e8ba439132dc4896f1d37afae236faeac19f2",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911069220?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911070550.json",
+      "retrieved_at": "2026-12-16T00:21:53Z",
+      "sha256": "2565b4dda2b3301a17704756aa1e387f13e9ef5f5d5cc3b6db42ce3550df761b",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911070550?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911071390.json",
+      "retrieved_at": "2026-12-16T00:21:54Z",
+      "sha256": "ec7f79eecdd2c151453ef265e00d436d1b67a84300ef6f839c9fb5280a5c5a8f",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911071390?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911072090.json",
+      "retrieved_at": "2026-12-16T00:21:56Z",
+      "sha256": "169abdd277e7f230de9a4fffbbfa6d4766fdd5107c10ebf588da2c948852bd27",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911072090?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911074540.json",
+      "retrieved_at": "2026-12-16T00:21:57Z",
+      "sha256": "96b834d3c86795571eddb78c403c7aa68761731cdef32555c22cf021bcc02c6d",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911074540?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911076290.json",
+      "retrieved_at": "2026-12-16T00:21:58Z",
+      "sha256": "188e6e8a190e87562f87dcf6f65cc5e52c45580788a0aabdba4a6ff20b5cb444",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911076290?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911078250.json",
+      "retrieved_at": "2026-12-16T00:22:00Z",
+      "sha256": "108222cb4bc51a2c0b6da18b901c9334dfcf3c0c7e62414d809d88fef6505242",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911078250?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911082590.json",
+      "retrieved_at": "2026-12-16T00:22:01Z",
+      "sha256": "ba0133ce2e36ff7eb5f287c23b3e655479b169859053a0e381e10c692be11f5b",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911082590?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911084900.json",
+      "retrieved_at": "2026-12-16T00:22:02Z",
+      "sha256": "fd4749aff99e20d29b35268a65255adcfc68fc2d403881b4b6ea181197b6543c",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911084900?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911085950.json",
+      "retrieved_at": "2026-12-16T00:22:04Z",
+      "sha256": "22b14366489d5ab71301e6b995bd490103cce373d23d87b8ff328249ffeb1752",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911085950?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911087000.json",
+      "retrieved_at": "2026-12-16T00:22:05Z",
+      "sha256": "c48e9a279e31fd69617e5e5235a19600418869602160f84741e65eccbaea9fce",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911087000?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0911087070.json",
+      "retrieved_at": "2026-12-16T00:22:06Z",
+      "sha256": "ee6b1a8ba196cc5d0357d92dc96c4aa26520133f9fcb84058028499169660114",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0911087070?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0912008070.json",
+      "retrieved_at": "2026-12-16T00:22:08Z",
+      "sha256": "5b154788b97e61c699d3eb48723358ff2c75d26d8bca6db5c9e7068125a388fc",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0912008070?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0912023890.json",
+      "retrieved_at": "2026-12-16T00:22:09Z",
+      "sha256": "124f57066385b84f182ed09c133cb2a14e56c7ef1dc2482e8b51196fbb38fba7",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0912023890?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0912026620.json",
+      "retrieved_at": "2026-12-16T00:22:10Z",
+      "sha256": "aad0e4876c6e78c1db67a481a7c082936668113a46bfc744b2b556b4192293ac",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0912026620?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0912048620.json",
+      "retrieved_at": "2026-12-16T00:22:11Z",
+      "sha256": "4751807cc2a3a3b71eb8b648dc99e21e686ab45fcc9ae54799ac9dd08e828c08",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0912048620?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0912074190.json",
+      "retrieved_at": "2026-12-16T00:22:13Z",
+      "sha256": "b3ee871a6f825cb8f696633351a906fc6313d03108b209a163d8cc4c12c76f8e",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0912074190?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0912077200.json",
+      "retrieved_at": "2026-12-16T00:22:14Z",
+      "sha256": "a633ce8da2825eb806f2dbb1c255168df7ec477f911bfac0e971ba2b84e80d41",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0912077200?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0913014300.json",
+      "retrieved_at": "2026-12-16T00:22:15Z",
+      "sha256": "3b04a928417a23371d6c5aa884f47acddfab83438158be4ace05127a1f340b2e",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0913014300?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0913015350.json",
+      "retrieved_at": "2026-12-16T00:22:17Z",
+      "sha256": "74f195c14b93a1c65edc731c4638a80343811aa125a452aeffca6ed01a70bbbc",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0913015350?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0913018080.json",
+      "retrieved_at": "2026-12-16T00:22:18Z",
+      "sha256": "8280fa601add8b7dc7a1db821fd0b856747b3a7f29e98b3305e72dc227a8320f",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0913018080?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0913019130.json",
+      "retrieved_at": "2026-12-16T00:22:19Z",
+      "sha256": "4692712365517e50ea3366559902e8328304b18448da04d6d0a639d182fe0bb9",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0913019130?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0913020810.json",
+      "retrieved_at": "2026-12-16T00:22:21Z",
+      "sha256": "4367a9d0c7ebc7ea03120c9cbefeaf22a62fc5b09614e89e387f6cbf319d8e1b",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0913020810?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0913022280.json",
+      "retrieved_at": "2026-12-16T00:22:22Z",
+      "sha256": "33d989cfb8673cf19ae75d850bf16fae9a008ef182f7aae2890a3c8a573a2695",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0913022280?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0913022490.json",
+      "retrieved_at": "2026-12-16T00:22:23Z",
+      "sha256": "6abc31ef42b8e28e3f7e2b7f80dedb7e99cabe40d9d219d132f77169156c15b8",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0913022490?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0913026270.json",
+      "retrieved_at": "2026-12-16T00:22:25Z",
+      "sha256": "0bad01013b8b2ff31d0ed66068542604277e72c462ddead20af27871b89d0aca",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0913026270?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0913035230.json",
+      "retrieved_at": "2026-12-16T00:22:26Z",
+      "sha256": "08f9243b5f5947f94b20c01f6ae60df732fddb3a1d992d9af23f921ae21278ba",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0913035230?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0913040710.json",
+      "retrieved_at": "2026-12-16T00:22:27Z",
+      "sha256": "b45e6a99a8207215e9e9f84c6c1d7f436701c561728c2cc327a2fa44b49d0c25",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0913040710?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0913044210.json",
+      "retrieved_at": "2026-12-16T00:22:29Z",
+      "sha256": "225f42b464675356dd2297208d55548ef93ebf8b3dc5a951e1486b406838823a",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0913044210?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0913047080.json",
+      "retrieved_at": "2026-12-16T00:22:30Z",
+      "sha256": "387fa040adda557e9bb045636cbe9165080459c0b8aa1ca31857f98bd7e1e931",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0913047080?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0913047360.json",
+      "retrieved_at": "2026-12-16T00:22:31Z",
+      "sha256": "86108b09fb12f3533a9438b4ec552b89d851aa7045ab40635eb863eb3c78f869",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0913047360?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0913057040.json",
+      "retrieved_at": "2026-12-16T00:22:33Z",
+      "sha256": "6a4a6cea19096fe6160559673abaf792670cfbfefffed4400d894ef7c67b8944",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0913057040?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0913057320.json",
+      "retrieved_at": "2026-12-16T00:22:34Z",
+      "sha256": "4b009b2ebf5b5a9d4a0808efaefdb04c5d4a049599cb001d8a9a43ebbf7c9282",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0913057320?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0913061800.json",
+      "retrieved_at": "2026-12-16T00:22:35Z",
+      "sha256": "18024a560233b84ed8d6a926e04ab1bd7fb30543154ef1cb502f11477f481b3e",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0913061800?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0913081680.json",
+      "retrieved_at": "2026-12-16T00:22:37Z",
+      "sha256": "f8ef1cc1bc4d0fbc909d7dc9973a101dd7687fb56dcbb2c33b269dce10e80a8c",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0913081680?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0914001220.json",
+      "retrieved_at": "2026-12-16T00:22:38Z",
+      "sha256": "256a41ac8dc3eda609d8e1141925d3c60b199ed6e265715863401b1d13e1f95d",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0914001220?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0914003250.json",
+      "retrieved_at": "2026-12-16T00:22:39Z",
+      "sha256": "e981f45ef8587fa744e26b43229212e9e0bec7ff515e1ed7d49d0bbcc29107fc",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0914003250?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0914004930.json",
+      "retrieved_at": "2026-12-16T00:22:41Z",
+      "sha256": "8696114be6b463d861c81dad74164fbb2e2f43abffb6b1d4f2d6bc9875d1c6d5",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0914004930?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0914008490.json",
+      "retrieved_at": "2026-12-16T00:22:42Z",
+      "sha256": "d4b346ae1696bdebd05a9519f4553200312581d8fbaec832b703ddd1f1be7fb7",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0914008490?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0914014160.json",
+      "retrieved_at": "2026-12-16T00:22:43Z",
+      "sha256": "40e4e1b4641283753f8dd8677d9f927426001b8d8d809a0568ae1cd8719d867f",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0914014160?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0914019550.json",
+      "retrieved_at": "2026-12-16T00:22:44Z",
+      "sha256": "b49aa15b0aba437fe02aa87511b32f3f19f3aef78c0e85cb21f5a50fddc46be7",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0914019550?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0914046940.json",
+      "retrieved_at": "2026-12-16T00:22:46Z",
+      "sha256": "e23422e805fcb24cab1a038cbcc62665a0b4047dbaf8e1c2924bd7f2e2b73029",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0914046940?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0914049950.json",
+      "retrieved_at": "2026-12-16T00:22:47Z",
+      "sha256": "021a1ddad53127265295fa5e1c500bffd1405a6e487a5179372f77acacab5df1",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0914049950?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0914058300.json",
+      "retrieved_at": "2026-12-16T00:22:48Z",
+      "sha256": "6cd2935ab371a4ca661e42927cb3b391de34d7d7b5f8d727e5bace407a02020d",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0914058300?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0914060750.json",
+      "retrieved_at": "2026-12-16T00:22:50Z",
+      "sha256": "32b2f120ae28f49742ffd67cc378e07c924945920e47e8dafefe530bdb0b8a25",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0914060750?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0914062290.json",
+      "retrieved_at": "2026-12-16T00:22:51Z",
+      "sha256": "477cfbb2a41addbc019e2c446258fc6cc472a3cf04270830f20f562e4940bf42",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0914062290?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0914067610.json",
+      "retrieved_at": "2026-12-16T00:22:52Z",
+      "sha256": "ff4f95735bda323815806a09699fd2fe365aa5dab4d098e7f579b1f1765459a7",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0914067610?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0914068170.json",
+      "retrieved_at": "2026-12-16T00:22:54Z",
+      "sha256": "531e32531f9f79e025d961e229b91e5aa646790e3b24ddde681a846a228cca5a",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0914068170?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0914069640.json",
+      "retrieved_at": "2026-12-16T00:22:55Z",
+      "sha256": "e2e4d637d5f8d1c0fa2c5827170837f4928b66e267079e50f026cd8cb8b3ead8",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0914069640?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0914075730.json",
+      "retrieved_at": "2026-12-16T00:22:56Z",
+      "sha256": "7b69e54acfb8cf0b1c3ed4915a90402017311cdf47035300c619b106607f7923",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0914075730?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0914080070.json",
+      "retrieved_at": "2026-12-16T00:22:58Z",
+      "sha256": "a5ece9232a32f5bda2ae0d780bc47277c61831e623279fa99b96faa6823cdd10",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0914080070?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0914080490.json",
+      "retrieved_at": "2026-12-16T00:22:59Z",
+      "sha256": "d89d7f3d1faf8e71d3181e9f2eb81c9802cc22851f6d0129e5505a6bfd630915",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0914080490?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0914087560.json",
+      "retrieved_at": "2026-12-16T00:23:00Z",
+      "sha256": "4d103bfa45d0858ad154157679ebff2ab8826a3367eeca9ba8c82eb684733923",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0914087560?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0914087910.json",
+      "retrieved_at": "2026-12-16T00:23:02Z",
+      "sha256": "0b4ce43d3a8af6beb26c97b9143a33f515e1b495d3d410db48652a6c5b6e37ed",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0914087910?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0915001430.json",
+      "retrieved_at": "2026-12-16T00:23:03Z",
+      "sha256": "9d532d9a630e36e12729fb68034e5d08a878d613ee62cfe36d148130d01a1d58",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0915001430?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0915009190.json",
+      "retrieved_at": "2026-12-16T00:23:04Z",
+      "sha256": "2d5179e20d8a707bbbb9c62c6b0cfd69d46861b4b5b06a5aa6c08754408c76b7",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0915009190?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0915012130.json",
+      "retrieved_at": "2026-12-16T00:23:06Z",
+      "sha256": "e5e847db0d0383eb1df903c8288c4224dda042b7d09f90a1895e7865337e1897",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0915012130?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0915013810.json",
+      "retrieved_at": "2026-12-16T00:23:07Z",
+      "sha256": "63364447628d35a7b11aed4b851f56e5b15746cbb18f487168efe8ade6d80c32",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0915013810?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0915021860.json",
+      "retrieved_at": "2026-12-16T00:23:08Z",
+      "sha256": "3ae9dd8a3f027d315547e20f397a7eba47341ecd78675f68d987006c40b3b606",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0915021860?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0915036000.json",
+      "retrieved_at": "2026-12-16T00:23:10Z",
+      "sha256": "5af4822f332d945e44b6f77736e43af8a67fc062160e35c85501ee64fd3776d3",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0915036000?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0915040500.json",
+      "retrieved_at": "2026-12-16T00:23:11Z",
+      "sha256": "dc405cfca360501e1b9e2b60a020c4f9f214fc95de619480e960c2cfa6dbf37b",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0915040500?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0915059980.json",
+      "retrieved_at": "2026-12-16T00:23:12Z",
+      "sha256": "7fe50fbe99afb1c9771dfc92e6c809c8eaed5228eca8ba33a2858ccb83ea4b13",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0915059980?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0915061030.json",
+      "retrieved_at": "2026-12-16T00:23:14Z",
+      "sha256": "04cae02066eca43c06d2c005cdb649a38aee661f4084a634092bef64e2687ff2",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0915061030?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0915062710.json",
+      "retrieved_at": "2026-12-16T00:23:15Z",
+      "sha256": "ac9df8b47451cf0b91b01b9c435d8458692051f6f13dc5760dd5a01ab3656e36",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0915062710?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0915067400.json",
+      "retrieved_at": "2026-12-16T00:23:16Z",
+      "sha256": "1cb88165dd1bb9da7eb2a50cf697679fb189bd23df1e0d9edc812fae49ab7966",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0915067400?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0915073420.json",
+      "retrieved_at": "2026-12-16T00:23:17Z",
+      "sha256": "6b233b5feef1ffab5c391172ea11f39e93b8274e7f5dee5edcf34a9dd14a9fae",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0915073420?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0915075870.json",
+      "retrieved_at": "2026-12-16T00:23:19Z",
+      "sha256": "88abe197a400564956c463b0ecadf97bb441b46f9e454ad2bca9154109016bbd",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0915075870?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0915077830.json",
+      "retrieved_at": "2026-12-16T00:23:20Z",
+      "sha256": "7051897ce363f1e05d310b5dd981071fe9339c2008439a407a285fe99eabe56e",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0915077830?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0915078600.json",
+      "retrieved_at": "2026-12-16T00:23:22Z",
+      "sha256": "fb09d84869e4a610e2f7b8c0a4a8acb237bb1168b6e45eedb6daa87be40b0a1c",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0915078600?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0915088190.json",
+      "retrieved_at": "2026-12-16T00:23:23Z",
+      "sha256": "70daf5df4eed345ad7ee037ee5b41ea9285ef11f1bf321504091f2c094f4bcc0",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0915088190?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0916002760.json",
+      "retrieved_at": "2026-12-16T00:23:24Z",
+      "sha256": "45dfbc4f732492b6e4b051e0c6bf980456d9ed53546c714ca73c08afa22b2d1a",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0916002760?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0916010100.json",
+      "retrieved_at": "2026-12-16T00:23:25Z",
+      "sha256": "7e626f4274c702a28144446f1a2aa7bd840dd4fb7a481c6e6f01cef2886812f8",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0916010100?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0916010940.json",
+      "retrieved_at": "2026-12-16T00:23:27Z",
+      "sha256": "3afbf29cd0dbf29279d4318f6a701df5f145cfba195f0d8ade11e51ec3a9e63e",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0916010940?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0916016050.json",
+      "retrieved_at": "2026-12-16T00:23:28Z",
+      "sha256": "4cdd8cf8de0a74c5dfd8b16825a6a7c94ff71cb79040a3b7f9f654a150432c62",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0916016050?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0916017240.json",
+      "retrieved_at": "2026-12-16T00:23:29Z",
+      "sha256": "d808163dc4b5473ec1bfdd600df99e4dc5b812bb5bc3643d6c39c096386f3eb0",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0916017240?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0916032290.json",
+      "retrieved_at": "2026-12-16T00:23:31Z",
+      "sha256": "ec6853bc38c798836b8e582c14aeaf16d8c3b29063f1ee2e4707835cdd4f1c0d",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0916032290?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0916037140.json",
+      "retrieved_at": "2026-12-16T00:23:32Z",
+      "sha256": "6613fe0836789e3b2df0c9ace6bfa0b4b55b91be8b1c5fe70ab7e0870d011771",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0916037140?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0916037280.json",
+      "retrieved_at": "2026-12-16T00:23:33Z",
+      "sha256": "919471f6ec5e22655bc0ad483b8c833e9543702a323a77c0c73765115a864b79",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0916037280?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0916040290.json",
+      "retrieved_at": "2026-12-16T00:23:35Z",
+      "sha256": "70edab646001a1d8b474225a91b0c84e0a37868ccf79350888e50844a49c47d7",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0916040290?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0916043370.json",
+      "retrieved_at": "2026-12-16T00:23:36Z",
+      "sha256": "671265fec92a7c41f5e1251cdd9048616776363868e3f1ea3c1de6f14e8ab6f6",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0916043370?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0916049460.json",
+      "retrieved_at": "2026-12-16T00:23:37Z",
+      "sha256": "91092d8b0707f65f464a4a70140d9ca8556f334550bd768af9bb0cb4125f227e",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0916049460?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0916051350.json",
+      "retrieved_at": "2026-12-16T00:23:39Z",
+      "sha256": "a93cb2e61d010634155f5e87f102439d1553efcdd00d7ec24ffcb19db61da81c",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0916051350?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0916053470.json",
+      "retrieved_at": "2026-12-16T00:23:40Z",
+      "sha256": "2a4fca67f82b91220333009890096caf21e8c0143ead43c900c04858e0e32769",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0916053470?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0916054030.json",
+      "retrieved_at": "2026-12-16T00:23:41Z",
+      "sha256": "7ebc022d127f8b6cd22263e56389cebed83146601e89ccaa810a2b86ffe3d673",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0916054030?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0916065930.json",
+      "retrieved_at": "2026-12-16T00:23:43Z",
+      "sha256": "2a1d950babf3d6d28ce16495bafe426bc77893cbee8db9f1104c058c30b16860",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0916065930?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0916066420.json",
+      "retrieved_at": "2026-12-16T00:23:44Z",
+      "sha256": "d29f91fee2d57e23ed84e71622f9810153845ce32cb8792d6c41e65b8cd6d414",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0916066420?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0916067960.json",
+      "retrieved_at": "2026-12-16T00:23:45Z",
+      "sha256": "9585e50e2cfe7040700b03065de03a45740c0b487366cce92f50b842aa57735c",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0916067960?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0916076570.json",
+      "retrieved_at": "2026-12-16T00:23:47Z",
+      "sha256": "5c59665da3d314e587bbed13b900913a423706e53f00ba330f16bce67c1d3f4e",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0916076570?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0916079510.json",
+      "retrieved_at": "2026-12-16T00:23:48Z",
+      "sha256": "38af3fa9e0e7dc588b57fb95dd3431d93b6579a7ee09d29da73dbf0f583ceb0f",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0916079510?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0916079720.json",
+      "retrieved_at": "2026-12-16T00:23:49Z",
+      "sha256": "9f4816690235a1759744237fc85fbd825c1a15f81653eb1a16da0d38b4f44fbf",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0916079720?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0916086440.json",
+      "retrieved_at": "2026-12-16T00:23:50Z",
+      "sha256": "a7a95c711ae4e8bd885fb34a993db00ed53bad8fa0196429eae23f915e89e165",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0916086440?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0917004580.json",
+      "retrieved_at": "2026-12-16T00:23:52Z",
+      "sha256": "af3995211e2a442299da8d5fee26a5dc9fb700590558b106009f70e1a2b330ee",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0917004580?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0917007310.json",
+      "retrieved_at": "2026-12-16T00:23:53Z",
+      "sha256": "8f8e0f5fac954198ae345d20cea3577e5f756181b1b7cfd8604fa69503437ab5",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0917007310?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0917022910.json",
+      "retrieved_at": "2026-12-16T00:23:54Z",
+      "sha256": "da96064cdd9ae922293fae1465258248429334501f5eb48142d4c68b8070411e",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0917022910?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0917034950.json",
+      "retrieved_at": "2026-12-16T00:23:56Z",
+      "sha256": "951591351a36436164a932c11c30dcd1675c21e2493a83280e6a1150e4faa3ac",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0917034950?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0917035650.json",
+      "retrieved_at": "2026-12-16T00:23:57Z",
+      "sha256": "fed75cb7d1552a9c8ffa8d3ab624a20723d983a9272b1714919015e81fb35f19",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0917035650?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0917044560.json",
+      "retrieved_at": "2026-12-16T00:23:58Z",
+      "sha256": "0a262489f2097fc92860f1500190cf07b59818841e64459856d3c1c52b600e98",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0917044560?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0917046520.json",
+      "retrieved_at": "2026-12-16T00:24:00Z",
+      "sha256": "e9e258b7efe9b352b45ba980590f9772d2b0e1eba09c09e087b7d1f28d37145c",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0917046520?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0917047535.json",
+      "retrieved_at": "2026-12-16T00:24:01Z",
+      "sha256": "bcc10bac1ec2175297313a6c33dae168a0328c742aaa54ab3e3c1342b2e7bc31",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0917047535?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0917052070.json",
+      "retrieved_at": "2026-12-16T00:24:02Z",
+      "sha256": "6dbb85c80a28335429d0257ac95a2e4a2580f27c451717da2c3a588b6ec6f7bc",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0917052070?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0917053890.json",
+      "retrieved_at": "2026-12-16T00:24:04Z",
+      "sha256": "6642ea6c656d73f93ad36e15aef09c098347112825310092d402e53f83b6a0f0",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0917053890?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0917054870.json",
+      "retrieved_at": "2026-12-16T00:24:05Z",
+      "sha256": "cac8b335efc031e9cdbe7f948ac628303db01ff69224b0f5c6ffb9a5c5cb8177",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0917054870?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0917057600.json",
+      "retrieved_at": "2026-12-16T00:24:06Z",
+      "sha256": "194cb1c296ee3870caa0dc5a9aa9d7b4086ccf58fa26d5ba95abcb8ac77fa369",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0917057600?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0917078740.json",
+      "retrieved_at": "2026-12-16T00:24:08Z",
+      "sha256": "ba737a8b7eaa6567fa3f2769d01f5303ea34dc231f3fb1bd2a9dbe616a73ed5b",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0917078740?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0917082870.json",
+      "retrieved_at": "2026-12-16T00:24:09Z",
+      "sha256": "4248fb25026cce0164a04c11a5fd9773fe6f2de4934017b665ae515181528edc",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0917082870?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0917087700.json",
+      "retrieved_at": "2026-12-16T00:24:10Z",
+      "sha256": "a00158e39802e3fa6e6438405539c7c70618c86b69baa8b89fcac07e15471d9b",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0917087700?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0918006820.json",
+      "retrieved_at": "2026-12-16T00:24:12Z",
+      "sha256": "e82363762580cff47ebdf103e19573d09d116a1d7026406521c4f9697f01a55b",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0918006820?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0918015910.json",
+      "retrieved_at": "2026-12-16T00:24:13Z",
+      "sha256": "105ac64956194d08f1b5cd5245b84220c5ae67a7d61f9152178b368c0a98d732",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0918015910?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0918023400.json",
+      "retrieved_at": "2026-12-16T00:24:14Z",
+      "sha256": "943f48561ce7bc2568549f6df70c3609ad91bd62800d430570d9a8bdef57acdc",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0918023400?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0918029910.json",
+      "retrieved_at": "2026-12-16T00:24:16Z",
+      "sha256": "f0074b8b3706e17cf706e5c53110bd896eb2f765a8c973bcc07a8277eaf189a4",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0918029910?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0918033900.json",
+      "retrieved_at": "2026-12-16T00:24:17Z",
+      "sha256": "b0989fde50f3d7371ae3d1c022a281058052ed5adc01ef3c2c14078b96ccbdb8",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0918033900?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0918034250.json",
+      "retrieved_at": "2026-12-16T00:24:18Z",
+      "sha256": "91b3e399ed9dd5459db6402c338e6bf422f0aa96478a303c3f28f61e862d71d9",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0918034250?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0918042390.json",
+      "retrieved_at": "2026-12-16T00:24:19Z",
+      "sha256": "9a81ad864bc362828dbfce3d5e139288028206b3f178a9875590c18ead40a5df",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0918042390?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0918042600.json",
+      "retrieved_at": "2026-12-16T00:24:21Z",
+      "sha256": "a8a7b5423c1f967d1ebf751ede667fc698e0decf531505fc9931b9a485769866",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0918042600?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0918043230.json",
+      "retrieved_at": "2026-12-16T00:24:22Z",
+      "sha256": "476273f342f3aac568cd9f2fc2606f7974824166a5df97405c1d2921ab059878",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0918043230?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0918048900.json",
+      "retrieved_at": "2026-12-16T00:24:23Z",
+      "sha256": "da6b91d17b1958a104a6b9b84bbdde89f85f7ff64122399ad9d3feb45b42d216",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0918048900?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0918052350.json",
+      "retrieved_at": "2026-12-16T00:24:25Z",
+      "sha256": "28002b51f2a6feccdb628032e5eaeb68596b663ba8dc2553c7727b667db3af3f",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0918052350?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0918055500.json",
+      "retrieved_at": "2026-12-16T00:24:26Z",
+      "sha256": "b43295312b7d6cda4fa5ad285492049e1d773e6ada285da90901fd373a94d164",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0918055500?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0918056270.json",
+      "retrieved_at": "2026-12-16T00:24:27Z",
+      "sha256": "978c7ae6c6949ef3b64fa323cef8bffdda10b4934e51143e2e7550bbc113e932",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0918056270?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0918062150.json",
+      "retrieved_at": "2026-12-16T00:24:29Z",
+      "sha256": "21aff24abd86992f61fc6bd6fdd281c87e42b8d9fbd6e63bb62d2ed48666fc89",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0918062150?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0918066210.json",
+      "retrieved_at": "2026-12-16T00:24:30Z",
+      "sha256": "671f1cc9bcce15eab1f4965a1ea4a2442bbafe5d18d597eff2ba18fdfee1b2ae",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0918066210?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0918071670.json",
+      "retrieved_at": "2026-12-16T00:24:31Z",
+      "sha256": "6e22de7b7646b0b0ae2cdcbee3bce6f45e219cca3b4445ee883ebf684b200a89",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0918071670?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0918073770.json",
+      "retrieved_at": "2026-12-16T00:24:33Z",
+      "sha256": "1ebdc92ddc1790a89e1a1f568b700897a1181e9d0702ddf0631801c9f9ddfdfb",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0918073770?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0918080280.json",
+      "retrieved_at": "2026-12-16T00:24:34Z",
+      "sha256": "ea683a560dadcb4dfc90ba66f0c2cff425934168b775b3ed9f321aca5a571d06",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0918080280?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0918086790.json",
+      "retrieved_at": "2026-12-16T00:24:35Z",
+      "sha256": "44496cfcac0c250d1deef2dc8185a650f4df991a72735e14b58cc757ab37b60f",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0918086790?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0919004720.json",
+      "retrieved_at": "2026-12-16T00:24:37Z",
+      "sha256": "57d5a6f4ff9676be4652bddb7fb6aa4a006f2eb7ed79e9cf1c112c9a31d6efb2",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0919004720?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0919008210.json",
+      "retrieved_at": "2026-12-16T00:24:38Z",
+      "sha256": "85df539bae2637bcd6ec6938048d52b583eb3b64856c4dba13f2d0877b607d11",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0919008210?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0919008980.json",
+      "retrieved_at": "2026-12-16T00:24:39Z",
+      "sha256": "b428130e53e5fb9bd6326a22afc6b0e456a4c6d7e4f10d7166a6ed9fec4e3857",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0919008980?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0919018500.json",
+      "retrieved_at": "2026-12-16T00:24:41Z",
+      "sha256": "53ea23ba141cb86a10070c5fa6574b8f9698029e3dc49d983f469a1910221e44",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0919018500?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0919018850.json",
+      "retrieved_at": "2026-12-16T00:24:42Z",
+      "sha256": "3a429b07a8a6abe2157b7da871453f431f65c5433045febe77cf9411057af11a",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0919018850?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0919033620.json",
+      "retrieved_at": "2026-12-16T00:24:43Z",
+      "sha256": "719bef871ec716011dcc7501016019db8db9587d74a67c1a0ab16fbd4d997a38",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0919033620?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0919050580.json",
+      "retrieved_at": "2026-12-16T00:24:44Z",
+      "sha256": "bf2330f1ebf44bf5768b8c8aae44d3948978e0571cda589aecc92783a0e452c7",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0919050580?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0919050860.json",
+      "retrieved_at": "2026-12-16T00:24:46Z",
+      "sha256": "648cf1a5715a1a4674442ce6e3a00ef384e453e548f26e83b9643eb6662ac6fd",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0919050860?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0919052630.json",
+      "retrieved_at": "2026-12-16T00:24:47Z",
+      "sha256": "5448dbe62e686eb57459af0c4ef60a2f965870d25096413c05dab76d5e1d258d",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0919052630?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0919052980.json",
+      "retrieved_at": "2026-12-16T00:24:49Z",
+      "sha256": "2e89948050712d46f9e4ecedf40bebe000d44736ec7b138551ce0920125f7026",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0919052980?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0919056060.json",
+      "retrieved_at": "2026-12-16T00:24:50Z",
+      "sha256": "057b49a27c24db0db1e2785e5291f044206e269b6d4942f1cf4d09a9e05c6ebf",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0919056060?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0919063480.json",
+      "retrieved_at": "2026-12-16T00:24:51Z",
+      "sha256": "97b64777682a323835e705239bd4c7fce56e98531645d53f97afea9f09288dac",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0919063480?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0919063970.json",
+      "retrieved_at": "2026-12-16T00:24:53Z",
+      "sha256": "b6e69307fb3e228af0f47ef7ea14c85ed2946ffd68e69ad8f9c542d08a218bd5",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0919063970?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0919068310.json",
+      "retrieved_at": "2026-12-16T00:24:54Z",
+      "sha256": "d72511318805af74ff2a8122e4b7b3027df00061b7eb9d2efc2e4584dd005a86",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0919068310?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0919073070.json",
+      "retrieved_at": "2026-12-16T00:24:55Z",
+      "sha256": "1de3d9c32cccdc180d81a9d64a817308fe62117d21374ece17272e5f2eda6d4d",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0919073070?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0919083430.json",
+      "retrieved_at": "2026-12-16T00:24:56Z",
+      "sha256": "9d842ae42d99461211dae1c12cd881763680d308bda5f6ceef059a0fd464a266",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0919083430?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0919083500.json",
+      "retrieved_at": "2026-12-16T00:24:58Z",
+      "sha256": "4a047f1651707391acbd947221c2b996d08209123817007de8b905391157f1f0",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0919083500?year=2026"
+    },
+    {
+      "http_status": 200,
+      "name": "0919086370.json",
+      "retrieved_at": "2026-12-16T00:24:59Z",
+      "sha256": "cc38315585ce9b4c31a58b3e5872848f8c8cd0acbb6f4c17db6c7896e7854efe",
+      "url": "https://www.huduser.gov/hudapi/public/il/data/0919086370?year=2026"
+    }
+  ],
+  "source_id": "hud_income_limits",
+  "vintage": "FY2026"
+}

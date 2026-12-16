@@ -1,0 +1,94 @@
+# Statewide numbers that are read off an official page by a person.
+#
+# To check one: open citation_url, go to where_on_page, and find `quote`. The
+# page must say exactly that. published_value is the number as printed there;
+# the pipeline does the yearly conversion (hour x 2,080, month x 12).
+#
+# entered_by:   who put the entry here.
+# confirmed_by: the person who opened the page and saw the quote. While this, or
+#               any other field, says UNVERIFIED, `make validate` fails.
+# archived_url: a dated copy of the page at the Internet Archive, since live pages
+#               change every year. Each was checked to contain the figure.
+#
+# The state median income is not here: it is computed from HUD data (see
+# state_median_1person in metrics.yaml).
+constants:
+  ct_minimum_wage:
+    label: CT minimum wage, full time
+    published_value: "16.94"
+    published_per: hour
+    applies_to: Connecticut, calendar year 2026. Yearly figure assumes 2,080 hours.
+    publisher: Connecticut Department of Labor
+    page_title: Minimum Wage Information
+    citation_url: https://www1.ctdol.state.ct.us/lmi/ctminimumwage.asp
+    where_on_page: The line beginning "Effective January 1, 2026"
+    quote: "Effective January 1, 2026: not less than sixteen dollars and ninety-four cents per hour."
+    second_url: https://portal.ct.gov/dol/divisions/wage-and-workplace-standards
+    second_quote: "$16.94 effective on January 1, 2026"
+    archived_url: https://web.archive.org/web/20261207202640/https://www1.ctdol.state.ct.us/lmi/ctminimumwage.asp
+    second_archived_url: https://web.archive.org/web/20261123085040/https://portal.ct.gov/dol/divisions/wage-and-workplace-standards
+    effective_date: 2026-01-01
+    accessed_on: 2026-12-15
+    entered_by: Nick Hansen
+    confirmed_by: Nick Hansen
+
+  federal_poverty_guideline_1_person:
+    label: Federal poverty guideline, 1 person
+    published_value: "15960"
+    published_per: year
+    applies_to: 1-person household, 48 contiguous states and D.C., 2026
+    publisher: U.S. Department of Health and Human Services (ASPE)
+    page_title: Poverty Guidelines
+    citation_url: https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines
+    where_on_page: Table "2026 Poverty Guidelines for the 48 Contiguous States and the District of Columbia", row 1
+    quote: "$15,960"
+    # The Federal Register notice (91 FR 1797) is cited for the effective date.
+    second_url: https://www.federalregister.gov/documents/2026/01/15/2026-00755/annual-update-of-the-hhs-poverty-guidelines
+    second_quote: "Effective Date: January 13, 2026"
+    archived_url: https://web.archive.org/web/20261213213324/https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines
+    second_archived_url: ""
+    effective_date: 2026-01-13
+    accessed_on: 2026-12-15
+    entered_by: Nick Hansen
+    confirmed_by: Nick Hansen
+
+  max_ssi_benefit:
+    label: Max. federal SSI benefit, 1 person
+    published_value: "994"
+    published_per: month
+    applies_to: One eligible individual, 2026. Federal amount only; excludes any state supplement.
+    publisher: U.S. Social Security Administration
+    page_title: 2026 Cost-of-Living Adjustment (COLA) Fact Sheet
+    citation_url: https://www.ssa.gov/news/en/cola/factsheets/2026.html
+    where_on_page: Table "SSI Federal Payment Standard", row "Individual", 2026 column (the second)
+    quote: "Individual $ 967/mo. $ 994/mo."
+    second_url: ""
+    second_quote: ""
+    archived_url: https://web.archive.org/web/20261212133853/https://www.ssa.gov/news/en/cola/factsheets/2026.html
+    second_archived_url: ""
+    effective_date: 2026-01-01
+    accessed_on: 2026-12-15
+    entered_by: Claude Code
+    confirmed_by: Nick Hansen
+
+  max_social_security_benefit:
+    label: Max. Social Security, full retirement age
+    published_value: "4152"
+    published_per: month
+    applies_to: >-
+      A worker who retires at full retirement age in 2026 after earning the taxable
+      maximum every year from age 22. Not the age 70 figure ($5,181 on the same FAQ
+      page), which requires delaying benefits.
+    publisher: U.S. Social Security Administration
+    page_title: 2026 Cost-of-Living Adjustment (COLA) Fact Sheet
+    citation_url: https://www.ssa.gov/news/en/cola/factsheets/2026.html
+    where_on_page: 'Table "Maximum Social Security Benefit: Worker Retiring at Full Retirement Age", 2026 column (the second)'
+    quote: "$4,018/mo. $4,152/mo."
+    second_url: https://www.ssa.gov/faqs/en/questions/KA-01897.html
+    second_quote: "If you retire at full retirement age in 2026, your benefit would be $4,152."
+    archived_url: https://web.archive.org/web/20261212133853/https://www.ssa.gov/news/en/cola/factsheets/2026.html
+    second_archived_url: https://web.archive.org/web/20261206110217/https://www.ssa.gov/faqs/en/questions/KA-01897.html
+    effective_date: 2026-01-01
+    accessed_on: 2026-12-15
+    entered_by: Nick Hansen
+    confirmed_by: Nick Hansen

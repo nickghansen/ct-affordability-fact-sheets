@@ -1,0 +1,10 @@
+# Secrets
+.env
+
+# Generated or locally installed
+.tools/
+.venv/
+build/
+__pycache__/
+.pytest_cache/
+.DS_Store

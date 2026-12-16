@@ -1,0 +1,13 @@
+{
+  "files": [
+    {
+      "http_status": 200,
+      "name": "gazetteer.txt",
+      "retrieved_at": "2026-12-16T00:14:23Z",
+      "sha256": "81076f866a603efa3beb70087a04bc83acd54aa5234a1078c9f058626aab96b4",
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_gaz_cousubs_09.txt"
+    }
+  ],
+  "source_id": "census_gazetteer_cousub",
+  "vintage": "2025"
+}

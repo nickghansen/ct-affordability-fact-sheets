@@ -1,0 +1,13 @@
+{
+  "files": [
+    {
+      "http_status": 200,
+      "name": "crosswalk.txt",
+      "retrieved_at": "2026-12-16T00:14:22Z",
+      "sha256": "13ad002564e30e6dcd1df112fdaa985f2cd0cdb908f7f3017cd2723db294cff8",
+      "url": "https://www2.census.gov/geo/docs/reference/ct_change/ct_cou_to_cousub_crosswalk.txt"
+    }
+  ],
+  "source_id": "census_ct_crosswalk",
+  "vintage": "2022"
+}

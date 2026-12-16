@@ -1,0 +1,13 @@
+{"status":"REQUEST_SUCCEEDED","responseTime":52,"message":[],"Results":{
+"series":
+[{"seriesID":"OEUM090000100000025202113","data":[{"year":"2025","period":"A01","periodName":"Annual","latest":"true","value":"76080","footnotes":[{}]}]},
+{"seriesID":"OEUM090000100000021102113","data":[{"year":"2025","period":"A01","periodName":"Annual","latest":"true","value":"78800","footnotes":[{}]}]},
+{"seriesID":"OEUM090000100000029112313","data":[{"year":"2025","period":"A01","periodName":"Annual","latest":"true","value":"102950","footnotes":[{}]}]},
+{"seriesID":"OEUM090000100000029114113","data":[{"year":"2025","period":"A01","periodName":"Annual","latest":"true","value":"100380","footnotes":[{}]}]},
+{"seriesID":"OEUM090000100000031113113","data":[{"year":"2025","period":"A01","periodName":"Annual","latest":"true","value":"44060","footnotes":[{}]}]},
+{"seriesID":"OEUM090000100000037201213","data":[{"year":"2025","period":"A01","periodName":"Annual","latest":"true","value":"35650","footnotes":[{}]}]},
+{"seriesID":"OEUM090000100000047206113","data":[{"year":"2025","period":"A01","periodName":"Annual","latest":"true","value":"57020","footnotes":[{}]}]},
+{"seriesID":"OEUM090000100000035201413","data":[{"year":"2025","period":"A01","periodName":"Annual","latest":"true","value":"38140","footnotes":[{}]}]},
+{"seriesID":"OEUM090000100000041203113","data":[{"year":"2025","period":"A01","periodName":"Annual","latest":"true","value":"35940","footnotes":[{}]}]},
+{"seriesID":"OEUM090000100000033305113","data":[{"year":"2025","period":"A01","periodName":"Annual","latest":"true","value":"78750","footnotes":[{}]}]}]
+}}

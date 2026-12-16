@@ -1,0 +1,13 @@
+{
+  "files": [
+    {
+      "http_status": 200,
+      "name": "statedata.json",
+      "retrieved_at": "2026-12-16T00:21:16Z",
+      "sha256": "d47fe49faa470f1eaea73fd11d228bf30feff8f50f64e459ad2399bd9c46db80",
+      "url": "https://www.huduser.gov/hudapi/public/fmr/statedata/CT?year=2026"
+    }
+  ],
+  "source_id": "hud_fmr",
+  "vintage": "FY2026"
+}

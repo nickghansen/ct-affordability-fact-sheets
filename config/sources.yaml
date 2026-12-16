@@ -1,0 +1,146 @@
+# Source registry. Every number on a flyer must trace to an entry here.
+# Schema: Source in src/ctami/config.py. An entry is added only after its
+# endpoint has actually been reached. check_url is a page anyone can open, for sources
+# whose url needs a key or a program.
+sources:
+  - id: census_ct_crosswalk
+    publisher: U.S. Census Bureau
+    title: Connecticut county to county subdivision crosswalk
+    url: https://www2.census.gov/geo/docs/reference/ct_change/ct_cou_to_cousub_crosswalk.txt
+    access: download
+    vintage: "2022"
+    geography: town
+    license_note: U.S. government work
+    citation_text: U.S. Census Bureau, Connecticut County to County Subdivision Crosswalk (2022).
+    notes: Gives each town's old (county) and new (planning region) codes. Basis of towns.csv.
+
+  - id: census_cousub_2020
+    publisher: U.S. Census Bureau
+    title: 2020 county subdivision codes, Connecticut
+    url: https://www2.census.gov/geo/docs/reference/codes2020/cousub/st09_ct_cousub2020.txt
+    access: download
+    vintage: "2020"
+    geography: town
+    license_note: U.S. government work
+    citation_text: U.S. Census Bureau, 2020 County Subdivision Codes, Connecticut.
+    notes: Used only to check the old codes in towns.csv.
+
+  - id: census_gazetteer_cousub
+    publisher: U.S. Census Bureau
+    title: 2025 Gazetteer, county subdivisions, Connecticut
+    url: https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_gaz_cousubs_09.txt
+    access: download
+    vintage: "2025"
+    geography: town
+    license_note: U.S. government work
+    citation_text: U.S. Census Bureau, 2025 Gazetteer Files, County Subdivisions.
+    notes: Used only to check the new codes in towns.csv.
+
+  - id: omb_cbsa_delineation
+    publisher: U.S. Census Bureau / Office of Management and Budget
+    title: Core based statistical area delineation file, July 2023
+    url: https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2023/delineation-files/list1_2023.xlsx
+    access: download
+    vintage: "2023"
+    geography: planning_region
+    license_note: U.S. government work
+    citation_text: U.S. Census Bureau, Core Based Statistical Area Delineation File (July 2023).
+    notes: Used only to check the hand-transcribed OEWS area table.
+
+  - id: bls_oews_areas
+    publisher: U.S. Bureau of Labor Statistics
+    title: May 2025 OEWS area for each Connecticut planning region
+    url: https://www.bls.gov/oes/2025/may/ct_counties.htm
+    access: manual
+    vintage: "2025-05"
+    geography: planning_region
+    license_note: U.S. government work
+    citation_text: U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics, May 2025 area definitions.
+    notes: bls.gov refuses scripted downloads, so the nine rows were transcribed from the page. See data/manual/README.md.
+
+  - id: hud_fmr
+    publisher: U.S. Department of Housing and Urban Development
+    title: Fair Market Rents, Connecticut
+    url: https://www.huduser.gov/hudapi/public/fmr/statedata/CT?year=2026
+    check_url: "https://www.huduser.gov/portal/datasets/fmr/fmrs/FY2026_code/2026summary.odn?fips={geoid}&year=2026&selection_type=county&fmrtype=Final"
+    access: api
+    vintage: FY2026
+    geography: hud_area
+    license_note: HUD USER API terms of service; free token required
+    citation_text: U.S. Department of Housing and Urban Development, Fair Market Rents, FY 2026.
+    notes: Lists all 169 towns by new GEOID with their HUD area. Also the source of the HUD columns in towns.csv.
+
+  - id: hud_income_limits
+    publisher: U.S. Department of Housing and Urban Development
+    title: Income Limits, Connecticut towns
+    url: https://www.huduser.gov/hudapi/public/il/data/{entityid}?year=2026
+    check_url: "https://www.huduser.gov/datasets/il/il2026/summary?year=2026&reporttype=county&states=9&counties={geoid}"
+    access: api
+    vintage: FY2026
+    geography: hud_area
+    license_note: HUD USER API terms of service; free token required
+    citation_text: U.S. Department of Housing and Urban Development, Income Limits, FY 2026.
+    notes: One request per town; entityid is the town's new GEOID.
+
+  - id: ct_opm_sales
+    publisher: Connecticut Office of Policy and Management
+    title: Real Estate Sales 2001-2024 GL
+    url: https://data.ct.gov/resource/5mzw-sjtu
+    access: api
+    vintage: GL2024
+    geography: town
+    license_note: Public domain (as stated on data.ct.gov)
+    citation_text: Connecticut Office of Policy and Management, Real Estate Sales 2001-2024 GL, data.ct.gov.
+    notes: >-
+      Sale-level records, grand lists 2016-2024. Street addresses and remarks are not
+      downloaded; a sale can be looked up by town, list year and serial number. Towns
+      carrying out a revaluation may not report sales for twelve months.
+
+  - id: census_acs5
+    publisher: U.S. Census Bureau
+    title: American Community Survey 5-year estimates, tables B25070 and B25091
+    url: https://api.census.gov/data/2024/acs/acs5
+    check_url: "https://data.census.gov/table/ACSDT5Y2024.B25070?g=060XX00US{geoid}"
+    access: api
+    vintage: ACS 2020-2024
+    geography: town
+    license_note: U.S. government work; free API key required
+    citation_text: U.S. Census Bureau, American Community Survey 5-Year Estimates, 2020-2024, Tables B25070 and B25091.
+    notes: Uses new (planning region) GEOIDs.
+
+  - id: bls_oews_wages
+    publisher: U.S. Bureau of Labor Statistics
+    title: Occupational Employment and Wage Statistics, annual median wage
+    url: https://api.bls.gov/publicAPI/v2/timeseries/data/
+    check_url: "https://data.bls.gov/oes/#/area/{oews_area}/2025"
+    access: api
+    vintage: "2025-05"
+    geography: oews_area
+    license_note: U.S. government work
+    citation_text: U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics, May 2025.
+    notes: BLS's public API, which accepts scripts. Series id is OEUM + area (7) + 000000 + SOC code (6) + 13.
+
+  - id: united_way_alice
+    publisher: United Way of Connecticut / United For ALICE
+    title: 2026 ALICE Connecticut data sheet
+    url: https://www.unitedforalice.org/Attachments/StateDataSheet/2026%20ALICE%20-%20Connecticut%20Data%20Sheet.xlsx
+    access: manual
+    vintage: "2024"
+    geography: town
+    license_note: Not yet checked; confirm reuse terms with United Way before distributing.
+    citation_text: United For ALICE, 2026 Connecticut Data Sheet (2024 data; American Community Survey 5-year estimates).
+    notes: >-
+      Downloaded by hand, because the site refuses scripts. Sheet "Subcounty", rows with
+      Type "Sub_County". Report year 2026, data year 2024.
+
+  - id: hud_income_limits_state
+    publisher: U.S. Department of Housing and Urban Development
+    title: Income Limits, Connecticut statewide
+    url: https://www.huduser.gov/hudapi/public/il/statedata/CT?year=2026
+    check_url: "https://www.huduser.gov/datasets/il/il2026/summary?year=2026&reporttype=state&states=9"
+    access: api
+    vintage: FY2026
+    geography: state
+    license_note: HUD USER API terms of service; free token required
+    citation_text: U.S. Department of Housing and Urban Development, Income Limits, Connecticut statewide, FY 2026.
+    notes: Used for the state median income marker.

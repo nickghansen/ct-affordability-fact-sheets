@@ -1,0 +1,212 @@
+# Metric definitions. A metric reported at several levels (household size, AMI
+# percent) is one entry; its ids in town_metrics.csv add a suffix, e.g. il80_p1.
+# Functions are in src/ctami/transform/hud.py. Rounding is always half up.
+# plausible_range: validation fails outside it. Wide on purpose; catches mix-ups.
+metrics:
+  - id: ami_4person
+    label: Area median family income
+    source_ids: [hud_income_limits]
+    formula: HUD's published median family income for the town's HUD area.
+    function: published_limits
+    unit: dollars per year
+    rounding: none (as published)
+    display_format: $1,234
+    plausible_range: [80000, 250000]
+
+  - id: il30
+    label: Extremely low income limit (30%), household sizes 1-8
+    source_ids: [hud_income_limits]
+    formula: HUD's published limit. Not computed from the median.
+    function: published_limits
+    unit: dollars per year
+    rounding: none (as published)
+    display_format: $1,234
+    plausible_range: [15000, 100000]
+
+  - id: il50
+    label: Very low income limit (50%), household sizes 1-8
+    source_ids: [hud_income_limits]
+    formula: HUD's published limit. Not computed from the median.
+    function: published_limits
+    unit: dollars per year
+    rounding: none (as published)
+    display_format: $1,234
+    plausible_range: [25000, 160000]
+
+  - id: il80
+    label: Low income limit (80%), household sizes 1-8
+    source_ids: [hud_income_limits]
+    formula: HUD's published limit. Not computed from the median.
+    function: published_limits
+    unit: dollars per year
+    rounding: none (as published)
+    display_format: $1,234
+    plausible_range: [45000, 250000]
+
+  - id: il80_p1_hourly
+    label: Hourly equivalent of the 1-person low income limit
+    source_ids: [hud_income_limits]
+    formula: Published 1-person 80% limit / 2,080 hours.
+    function: hourly_wage
+    unit: dollars per hour
+    rounding: nearest cent
+    display_format: $1.23
+    plausible_range: [20, 70]
+
+  - id: affordable_housing_cost_80_p1
+    label: Affordable monthly housing cost at the 1-person low income limit
+    source_ids: [hud_income_limits]
+    formula: Published 1-person 80% limit x 0.30 / 12.
+    function: affordable_monthly_cost
+    unit: dollars per month
+    rounding: nearest dollar
+    display_format: $1,234
+    plausible_range: [1000, 4000]
+
+  - id: ami_1person
+    label: 1-person base for the AMI ladder (computed from HUD's 50% limit)
+    source_ids: [hud_income_limits]
+    formula: HUD's published 1-person 50% limit x 2. (Method set in build.yaml.)
+    function: ladder_base
+    unit: dollars per year
+    rounding: none
+    display_format: $1,234
+    plausible_range: [56000, 175000]
+
+  - id: ladder
+    label: AMI ladder rung, 1 person (computed from HUD's 50% limit)
+    source_ids: [hud_income_limits]
+    formula: 1-person base x rung percent.
+    function: ladder_rung
+    unit: dollars per year
+    rounding: nearest $50
+    display_format: $1,234
+    plausible_range: [10000, 270000]
+
+  - id: ladder_hourly
+    label: Hourly equivalent of an AMI ladder rung
+    source_ids: [hud_income_limits]
+    formula: Rounded ladder rung / 2,080 hours.
+    function: hourly_wage
+    unit: dollars per hour
+    rounding: nearest cent
+    display_format: $1.23
+    plausible_range: [5, 130]
+
+  - id: fmr_2br
+    label: 2-bedroom Fair Market Rent
+    source_ids: [hud_fmr]
+    formula: HUD's published 2-bedroom Fair Market Rent for the town's HUD area.
+    function: published_fmr
+    unit: dollars per month
+    rounding: none (as published)
+    display_format: $1,234
+    plausible_range: [1000, 4500]
+
+  - id: housing_wage_2br
+    label: Hourly wage needed to afford a 2-bedroom rental
+    source_ids: [hud_fmr]
+    formula: 2-bedroom Fair Market Rent x 12 / 0.30 / 2,080 hours.
+    function: housing_wage
+    unit: dollars per hour
+    rounding: nearest cent
+    display_format: $1.23
+    plausible_range: [19, 87]
+
+  - id: sale_price_base
+    label: Median recorded residential sale price, base year
+    source_ids: [ct_opm_sales]
+    formula: Median price of residential sales recorded in the base year, excluding every sale with a non-use code.
+    function: sale_summary
+    unit: dollars
+    rounding: nearest dollar
+    display_format: $1,234
+    suppression_rule: Fewer than 20 sales even after pooling 3 years.
+    plausible_range: [50000, 5000000]
+
+  - id: sale_price_latest
+    label: Median recorded residential sale price, latest full year
+    source_ids: [ct_opm_sales]
+    formula: Median price of residential sales recorded in the latest full year, excluding every sale with a non-use code.
+    function: sale_summary
+    unit: dollars
+    rounding: nearest dollar
+    display_format: $1,234
+    suppression_rule: Fewer than 20 sales even after pooling 3 years.
+    plausible_range: [75000, 6000000]
+
+  - id: sale_count
+    label: Number of sales behind a median sale price
+    source_ids: [ct_opm_sales]
+    formula: Count of sales used, including pooled years.
+    function: sale_summary
+    unit: sales
+    rounding: none
+    display_format: 1,234
+    plausible_range: [0, 20000]
+
+  - id: sale_price_change
+    label: Change in median recorded residential sale price
+    source_ids: [ct_opm_sales]
+    formula: (Latest median / base median) - 1, as a percent.
+    function: percent_change
+    unit: percent
+    rounding: nearest 0.0001 in the spreadsheet, whole percent on flyers
+    display_format: 12%
+    suppression_rule: Either median is suppressed.
+    plausible_range: [-30, 250]
+
+  - id: renters_cost_burdened
+    label: Renter households paying 30% or more of income for housing
+    source_ids: [census_acs5]
+    formula: B25070 cells 007-010 / cells 002-010. "Not computed" (011) is left out.
+    function: burden_share
+    unit: percent
+    rounding: nearest 0.0001 in the spreadsheet, whole percent on flyers
+    display_format: 12%
+    suppression_rule: No renter households, or a margin of error above 30 points.
+    plausible_range: [0, 100]
+
+  - id: owners_cost_burdened
+    label: Homeowner households paying 30% or more of income for housing
+    source_ids: [census_acs5]
+    formula: B25091 cells 008-011 and 019-022 / cells 003-011 and 014-022. "Not computed" (012, 023) is left out.
+    function: burden_share
+    unit: percent
+    rounding: nearest 0.0001 in the spreadsheet, whole percent on flyers
+    display_format: 12%
+    suppression_rule: No owner households, or a margin of error above 30 points.
+    plausible_range: [0, 100]
+
+  - id: wage
+    label: Annual median wage, by occupation (id ends in the SOC code)
+    source_ids: [bls_oews_wages]
+    formula: BLS's published annual median wage for the town's OEWS area.
+    function: wage_rows
+    unit: dollars per year
+    rounding: none (as published)
+    display_format: $1,234
+    suppression_rule: BLS did not publish the figure.
+    plausible_range: [25000, 250000]
+
+  - id: alice_below_threshold
+    label: Households below the ALICE Threshold
+    source_ids: [united_way_alice]
+    formula: (Households in poverty + ALICE households) / all households, as a percent.
+    function: alice_share
+    unit: percent
+    rounding: nearest 0.0001 in the spreadsheet, whole percent on flyers
+    display_format: 12%
+    plausible_range: [5, 90]
+
+# Statewide, not per town: written to data/processed/statewide_values.csv.
+state_metrics:
+  - id: state_median_1person
+    label: State median income, 1 person
+    source_ids: [hud_income_limits_state]
+    formula: HUD's published statewide 1-person 50% limit x 2, the same method as the town ladder.
+    function: state_median
+    unit: dollars per year
+    rounding: none
+    display_format: $1,234
+    plausible_range: [60000, 175000]
